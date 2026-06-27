@@ -1,47 +1,17 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 
 @section('title', 'Edit Produk ' . $product->name)
 
 @section('content')
-<div class="admin-layout">
-    <!-- Sidebar Navigation -->
-    <aside class="admin-sidebar">
-        <h3 style="font-weight: 800; margin-bottom: 20px; color: var(--primary); padding-left: 16px;">Navigasi Admin</h3>
-        <ul class="admin-menu">
-            <li>
-                <a href="{{ route('admin.dashboard') }}" class="admin-menu-link">
-                    📊 Dashboard
-                </a>
-            </li>
-            <li>
-                <a href="{{ route('admin.products') }}" class="admin-menu-link active">
-                    📦 Kelola Produk
-                </a>
-            </li>
-            <li>
-                <a href="{{ route('admin.orders') }}" class="admin-menu-link">
-                    📝 Kelola Pesanan
-                </a>
-            </li>
-            <li>
-                <a href="{{ route('admin.report') }}" class="admin-menu-link">
-                    📈 Laporan Penjualan
-                </a>
-            </li>
-        </ul>
-    </aside>
+<div style="margin-bottom: 24px;">
+    <a href="{{ route('admin.products') }}" class="btn btn-outline btn-sm">
+        <i class="fa-solid fa-arrow-left"></i> Kembali ke Daftar Produk
+    </a>
+</div>
 
-    <!-- Main Content Area -->
-    <main style="padding: 0;">
-        <div style="margin-bottom: 24px;">
-            <a href="{{ route('admin.products') }}" class="btn btn-outline btn-sm">
-                &larr; Kembali ke Daftar Produk
-            </a>
-        </div>
-
-        <div class="card" style="max-width: 720px;">
-            <h2 style="font-weight: 800; margin-bottom: 8px; color: var(--primary);">Edit Produk / Jasa</h2>
-            <p style="color: var(--gray-400); margin-bottom: 32px;">Perbarui detail produk atau paket jasa di bawah ini.</p>
+<div class="card" style="max-width: 720px;">
+    <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">Edit Produk & Jasa</h3>
+    <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 32px;">Perbarui detail produk atau paket jasa di bawah ini.</p>
 
             @if($errors->any())
                 <div class="alert alert-danger" style="margin-bottom: 20px; padding: 12px 16px;">
@@ -123,8 +93,6 @@
                     Perbarui Produk
                 </button>
             </form>
-        </div>
-    </main>
 </div>
 
 <script>

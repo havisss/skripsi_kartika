@@ -1,49 +1,41 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 
 @section('title', 'Laporan Penjualan')
 
-@section('content')
-<div class="admin-layout">
-    <!-- Sidebar Navigation (Hidden when printing) -->
-    <aside class="admin-sidebar">
-        <h3 style="font-weight: 800; margin-bottom: 20px; color: var(--primary); padding-left: 16px;">Navigasi Admin</h3>
-        <ul class="admin-menu">
-            <li>
-                <a href="{{ route('admin.dashboard') }}" class="admin-menu-link">
-                    📊 Dashboard
-                </a>
-            </li>
-            <li>
-                <a href="{{ route('admin.products') }}" class="admin-menu-link">
-                    📦 Kelola Produk
-                </a>
-            </li>
-            <li>
-                <a href="{{ route('admin.orders') }}" class="admin-menu-link">
-                    📝 Kelola Pesanan
-                </a>
-            </li>
-            <li>
-                <a href="{{ route('admin.report') }}" class="admin-menu-link active">
-                    📈 Laporan Penjualan
-                </a>
-            </li>
-        </ul>
-    </aside>
+@section('extra-styles')
+<style>
+    .report-filter-bar {
+        background-color: #ffffff;
+        padding: 16px 20px;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        margin-bottom: 24px;
+    }
+    .report-filter-bar .form-group {
+        margin-bottom: 0 !important;
+    }
+    .report-document-sheet {
+        background-color: #ffffff !important;
+        border: 1px solid #e2e8f0 !important;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04) !important;
+        padding: 40px 48px !important;
+        border-radius: 12px !important;
+        margin-top: 24px;
+    }
+</style>
+@endsection
 
-    <!-- Main Content Area -->
-    <main style="padding: 0;">
-        <!-- Header (Hidden when printing) -->
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
-            <div>
-                <h1 class="section-title">Rekapitulasi Laporan Penjualan</h1>
-                <p class="section-subtitle">Pantau dan cetak laporan omset penjualan CV Budi Luhur</p>
-            </div>
-            
-            <button onclick="window.print()" class="btn btn-accent">
-                🖨️ Cetak Laporan
-            </button>
-        </div>
+@section('content')
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+    <div>
+        <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-main);">Laporan Penjualan</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted);">Pantau dan cetak laporan omset penjualan CV Budi Luhur</p>
+    </div>
+    
+    <button onclick="window.print()" class="btn btn-outline">
+        <i class="fa-solid fa-print"></i> Cetak Laporan
+    </button>
+</div>
 
         <!-- Filter Options (Hidden when printing) -->
         <div class="report-filter-bar">
@@ -52,7 +44,7 @@
                 <!-- Filter Type -->
                 <div class="form-group" style="min-width: 150px;">
                     <label for="filter_type" class="form-label">Tipe Filter</label>
-                    <select name="filter_type" id="filter_type" class="form-control" style="padding: 8px 12px;">
+                    <select name="filter_type" id="filter_type" class="form-control">
                         <option value="day" {{ $filterType == 'day' ? 'selected' : '' }}>Harian</option>
                         <option value="month" {{ $filterType == 'month' ? 'selected' : '' }}>Bulanan</option>
                         <option value="year" {{ $filterType == 'year' ? 'selected' : '' }}>Tahunan</option>
@@ -62,13 +54,13 @@
                 <!-- Day Selector -->
                 <div class="form-group" id="day-selector" style="display: {{ $filterType == 'day' ? 'block' : 'none' }}; min-width: 180px;">
                     <label for="date" class="form-label">Pilih Tanggal</label>
-                    <input type="date" name="date" id="date" class="form-control" value="{{ $date }}" style="padding: 8px 12px;">
+                    <input type="date" name="date" id="date" class="form-control" value="{{ $date }}">
                 </div>
 
                 <!-- Month Selector -->
                 <div class="form-group" id="month-selector" style="display: {{ $filterType == 'month' ? 'block' : 'none' }}; min-width: 150px;">
                     <label for="month" class="form-label">Pilih Bulan</label>
-                    <select name="month" id="month" class="form-control" style="padding: 8px 12px;">
+                    <select name="month" id="month" class="form-control">
                         @for($m = 1; $m <= 12; $m++)
                             @php $val = sprintf('%02d', $m); @endphp
                             <option value="{{ $val }}" {{ $month == $val ? 'selected' : '' }}>
@@ -81,33 +73,33 @@
                 <!-- Year Selector -->
                 <div class="form-group" id="year-selector" style="display: {{ $filterType == 'month' || $filterType == 'year' ? 'block' : 'none' }}; min-width: 120px;">
                     <label for="year" class="form-label">Tahun</label>
-                    <input type="number" name="year" id="year" class="form-control" value="{{ $year }}" min="2000" max="2099" style="padding: 8px 12px;">
+                    <input type="number" name="year" id="year" class="form-control" value="{{ $year }}" min="2000" max="2099">
                 </div>
 
                 <!-- Submit Button -->
-                <button type="submit" class="btn btn-primary" style="padding: 10px 20px;">
+                <button type="submit" class="btn btn-primary">
                     Filter Laporan
                 </button>
             </form>
         </div>
 
         <!-- Printable Report Layout -->
-        <div class="card">
+        <div class="card report-document-sheet">
             <!-- Header for printed copy (Visible in printing) -->
             <div style="text-align: center; margin-bottom: 30px; border-bottom: 3px double #000; padding-bottom: 20px;">
                 <h2 style="font-size: 1.8rem; font-weight: 800; color: #000; text-transform: uppercase;">CV BUDI LUHUR ABADI</h2>
                 <p style="font-size: 0.9rem; margin-top: 4px;">General Trading & Jasa CCTV, Fotokopi | Telp: 081234567890</p>
                 <p style="font-size: 0.85rem; color: #555; margin-top: 2px;">Jl. Budi Luhur No. 12, Surabaya</p>
-                <h3 style="margin-top: 20px; font-weight: 700; color: var(--primary);">{{ $reportTitle }}</h3>
+                <h3 style="margin-top: 20px; font-weight: 700; color: var(--primary-blue);">{{ $reportTitle }}</h3>
             </div>
 
             <!-- Financial summary counters -->
-            <div style="display: flex; justify-content: space-between; margin-bottom: 24px; font-size: 1rem; border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm); padding: 16px 24px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 24px; font-size: 0.95rem; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 20px;">
                 <div>
-                    <strong>Total Transaksi Sukses:</strong> {{ $orders->count() }} pesanan
+                    <span style="color: #64748b;">Total Transaksi:</span> <span style="font-weight: 700; color: #0f172a;">{{ $orders->count() }} pesanan</span>
                 </div>
                 <div>
-                    <strong>Total Penjualan Kotor (Omset):</strong> <span style="font-weight: 800; color: var(--accent);">Rp {{ number_format($totalSales, 0, ',', '.') }}</span>
+                    <span style="color: #64748b;">Total Omset:</span> <span style="font-weight: 800; color: var(--primary-blue);">Rp {{ number_format($totalSales, 0, ',', '.') }}</span>
                 </div>
             </div>
 
@@ -129,17 +121,17 @@
                         <tbody>
                             @foreach($orders as $order)
                                 <tr>
-                                    <td><strong style="color: var(--primary);">{{ $order->order_number }}</strong></td>
+                                    <td><span style="font-weight: 600; color: var(--primary-blue);">{{ $order->order_number }}</span></td>
                                     <td>{{ $order->created_at->format('d/m/Y H:i') }}</td>
                                     <td>{{ $order->user->name }}</td>
                                     <td>
-                                        <ul style="padding-left: 16px; margin: 0; font-size: 0.85rem; color: var(--gray-700);">
+                                        <ul style="padding-left: 16px; margin: 0; font-size: 0.85rem; color: #475569;">
                                             @foreach($order->items as $item)
                                                 <li>{{ $item->product->name }} ({{ $item->quantity }}x)</li>
                                             @endforeach
                                         </ul>
                                     </td>
-                                    <td style="text-align: right; font-weight: 600; color: var(--dark);">
+                                    <td style="text-align: right; font-weight: 600; color: #0f172a;">
                                         Rp {{ number_format($order->total_price, 0, ',', '.') }}
                                     </td>
                                 </tr>
@@ -148,8 +140,6 @@
                     </table>
                 </div>
             @endif
-        </div>
-    </main>
 </div>
 
 <!-- Script to handle selector displays on filter type changes -->
