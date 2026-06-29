@@ -11,6 +11,9 @@ use Illuminate\Support\Facades\Route;
 // --- Public / Guest Routes ---
 Route::get('/', [ProductController::class, 'index'])->name('home');
 Route::get('/product/{slug}', [ProductController::class, 'show'])->name('product.show');
+Route::view('/layanan-it', 'pages.it')->name('layanan.it');
+Route::view('/tentang-kami', 'pages.about')->name('tentang');
+Route::view('/kontak', 'pages.contact')->name('kontak');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');

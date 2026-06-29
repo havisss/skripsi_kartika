@@ -1,71 +1,61 @@
-@extends('layouts.app')
+@extends('layouts.auth')
 
-@section('title', 'Daftar Akun')
+@section('title', 'Daftar Kemitraan - CV Budi Luhur Abadi')
 
 @section('content')
-<div style="max-width: 540px; margin: 40px auto;">
-    <div class="card">
-        <h2 style="font-size: 1.8rem; font-weight: 800; text-align: center; margin-bottom: 8px; color: var(--primary);">
-            Daftar Akun Baru
-        </h2>
-        <p style="text-align: center; color: var(--gray-400); margin-bottom: 32px;">
-            Lengkapi data diri untuk berbelanja produk & jasa CV Budi Luhur
-        </p>
-
-        @if($errors->any())
-            <div class="alert alert-danger" style="margin-bottom: 20px; padding: 12px 16px;">
-                <span>❌</span>
-                <ul style="list-style: none; margin: 0; padding: 0;">
-                    @foreach($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
+<div style="width: 100%; max-width: 540px; animation: fadeIn 0.6s ease forwards;">
+    <div class="card" style="width: 100%; max-width: 540px; padding: 48px; background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);">
+        
+        <div style="text-align: center; margin-bottom: 32px;">
+            <div style="display:inline-flex; align-items:center; justify-content:center; width:64px; height:64px; background-color:var(--bg-main); border-radius:50%; margin-bottom:16px; color:var(--secondary); border: 1px solid var(--border);">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5c-2.2 0-4 1.8-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
             </div>
-        @endif
+            <h2 style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: 800; color: var(--primary); margin-bottom: 8px;">Daftar Kemitraan</h2>
+            <p style="color: var(--text-secondary); font-size: 0.95rem;">Buat akun untuk pengadaan solusi IT perusahaan Anda</p>
+        </div>
 
         <form action="{{ route('register') }}" method="POST">
             @csrf
-            
-            <div class="form-group">
-                <label for="name" class="form-label">Nama Lengkap</label>
-                <input type="text" name="name" id="name" class="form-control" placeholder="Nama Lengkap Anda" value="{{ old('name') }}" required>
+
+            <div style="margin-bottom: 24px;">
+                <label for="name" class="form-label">Nama Lengkap / Perwakilan</label>
+                <input type="text" class="form-control" id="name" name="name" value="{{ old('name') }}" required style="height:48px;" placeholder="John Doe">
+                @error('name')
+                    <div style="color: var(--danger); font-size: 0.85rem; margin-top: 8px; font-weight:600;">{{ $message }}</div>
+                @enderror
             </div>
 
-            <div class="form-group">
-                <label for="email" class="form-label">Alamat Email</label>
-                <input type="email" name="email" id="email" class="form-control" placeholder="nama@email.com" value="{{ old('email') }}" required>
+            <div style="margin-bottom: 24px;">
+                <label for="email" class="form-label">Email Perusahaan</label>
+                <input type="email" class="form-control" id="email" name="email" value="{{ old('email') }}" required style="height:48px;" placeholder="nama@perusahaan.com">
+                @error('email')
+                    <div style="color: var(--danger); font-size: 0.85rem; margin-top: 8px; font-weight:600;">{{ $message }}</div>
+                @enderror
             </div>
 
-            <div class="form-group">
-                <label for="phone" class="form-label">Nomor WhatsApp / HP</label>
-                <input type="text" name="phone" id="phone" class="form-control" placeholder="Contoh: 081234567890" value="{{ old('phone') }}" required>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 32px;">
+                <div>
+                    <label for="password" class="form-label">Kata Sandi</label>
+                    <input type="password" class="form-control" id="password" name="password" required style="height:48px;" placeholder="••••••••">
+                    @error('password')
+                        <div style="color: var(--danger); font-size: 0.85rem; margin-top: 8px; font-weight:600;">{{ $message }}</div>
+                    @enderror
+                </div>
+                <div>
+                    <label for="password_confirmation" class="form-label">Konfirmasi Sandi</label>
+                    <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" required style="height:48px;" placeholder="••••••••">
+                </div>
             </div>
 
-            <div class="form-group">
-                <label for="address" class="form-label">Alamat Lengkap Pengiriman</label>
-                <textarea name="address" id="address" class="form-control" placeholder="Tuliskan alamat lengkap beserta kota, provinsi, dan kode pos" required>{{ old('address') }}</textarea>
-            </div>
-
-            <div class="form-group">
-                <label for="password" class="form-label">Kata Sandi</label>
-                <input type="password" name="password" id="password" class="form-control" placeholder="Minimal 6 karakter" required>
-            </div>
-
-            <div class="form-group" style="margin-bottom: 28px;">
-                <label for="password_confirmation" class="form-label">Konfirmasi Kata Sandi</label>
-                <input type="password" name="password_confirmation" id="password_confirmation" class="form-control" placeholder="Ketik ulang kata sandi" required>
-            </div>
-
-            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">
-                Daftar Akun Baru
+            <button type="submit" class="btn btn-primary" style="width: 100%; height: 50px; font-size: 1.05rem;">
+                Daftar Sekarang
             </button>
         </form>
 
-        <div style="text-align: center; margin-top: 24px; font-size: 0.9rem; color: var(--gray-700);">
-            Sudah memiliki akun? 
-            <a href="{{ route('login') }}" style="color: var(--primary); font-weight: 700;">
-                Masuk Di Sini
-            </a>
+        <div style="margin-top: 32px; text-align: center; border-top: 1px solid var(--border); padding-top: 24px;">
+            <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                Sudah memiliki akun kemitraan? <a href="{{ route('login') }}" style="color: var(--secondary); font-weight: 700;">Masuk di sini</a>
+            </p>
         </div>
     </div>
 </div>
