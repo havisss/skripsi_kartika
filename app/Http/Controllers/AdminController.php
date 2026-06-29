@@ -20,8 +20,27 @@ class AdminController extends Controller
         
         $recentOrders = Order::with('user')->latest()->take(5)->get();
 
+        // Get monthly revenue for current year
+        $monthlyRevenue = [];
+        for ($m = 1; $m <= 12; $m++) {
+            $monthlyRevenue[] = (int) Order::whereIn('status', ['paid', 'shipping', 'completed'])
+                ->whereYear('created_at', date('Y'))
+                ->whereMonth('created_at', sprintf('%02d', $m))
+                ->sum('total_price');
+        }
+
+        // Get top selling products based on total items sold
+        $topProducts = Product::with('category')
+            ->withCount(['orderItems as total_sold' => function ($query) {
+                $query->select(\DB::raw('COALESCE(SUM(quantity), 0)'));
+            }])
+            ->orderBy('total_sold', 'desc')
+            ->take(3)
+            ->get();
+
         return view('admin.dashboard', compact(
-            'totalProducts', 'totalOrders', 'totalRevenue', 'pendingOrders', 'recentOrders'
+            'totalProducts', 'totalOrders', 'totalRevenue', 'pendingOrders', 'recentOrders',
+            'monthlyRevenue', 'topProducts'
         ));
     }
 

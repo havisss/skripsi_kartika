@@ -574,27 +574,29 @@
         
         <!-- Main Content Area -->
         <div class="main-content">
-            <header class="main-header">
-                <div class="greeting-section">
-                    @php
-                        $hour = date('H');
-                        $greeting = 'Good morning';
-                        if ($hour >= 11 && $hour < 15) {
-                            $greeting = 'Good afternoon';
-                        } elseif ($hour >= 15 || $hour < 4) {
-                            $greeting = 'Good evening';
-                        }
-                        $firstName = explode(' ', auth()->user()->name)[0];
-                    @endphp
-                    <h2>{{ $greeting }}, {{ $firstName }}</h2>
-                    <p>Ringkasan operasional toko CV Budi Luhur Abadi</p>
-                </div>
-                
-                <div class="search-container">
-                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                    <input type="text" class="search-input" placeholder="Search for projects...">
-                </div>
-            </header>
+            @if(request()->routeIs('admin.dashboard'))
+                <header class="main-header">
+                    <div class="greeting-section">
+                        @php
+                            $hour = date('H');
+                            $greeting = 'Good morning';
+                            if ($hour >= 11 && $hour < 15) {
+                                $greeting = 'Good afternoon';
+                            } elseif ($hour >= 15 || $hour < 4) {
+                                $greeting = 'Good evening';
+                            }
+                            $firstName = explode(' ', auth()->user()->name)[0];
+                        @endphp
+                        <h2>{{ $greeting }}, {{ $firstName }}</h2>
+                        <p>Ringkasan operasional toko CV Budi Luhur Abadi</p>
+                    </div>
+                    
+                    <div class="search-container">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Search for projects...">
+                    </div>
+                </header>
+            @endif
             
             <!-- Main Yield -->
             @yield('content')

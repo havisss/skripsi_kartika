@@ -4,516 +4,524 @@
 
 @section('extra-styles')
 <style>
+    /* Top KPI Grid */
     .top-stats-grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(4, 1fr);
         gap: 24px;
-        margin-bottom: 24px;
+        margin-bottom: 32px;
     }
 
-    .mini-stats-stack {
+    @media (max-width: 1200px) {
+        .top-stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .top-stats-grid {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+    }
+
+    /* Modern KPI Cards */
+    .kpi-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 20px;
+        padding: 24px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.01);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .kpi-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px -8px rgba(91, 96, 229, 0.15), 0 4px 12px -2px rgba(0, 0, 0, 0.04);
+        border-color: #cbd5e1;
+    }
+
+    .kpi-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .kpi-card-revenue::before { background: linear-gradient(90deg, #5b60e5, #3b82f6); }
+    .kpi-card-orders::before { background: linear-gradient(90deg, #2ccb76, #10b981); }
+    .kpi-card-products::before { background: linear-gradient(90deg, #a855f7, #6366f1); }
+    .kpi-card-pending::before { background: linear-gradient(90deg, #f59e0b, #ef4444); }
+
+    .kpi-card:hover::before {
+        opacity: 1;
+    }
+
+    .kpi-icon-wrapper {
+        width: 54px;
+        height: 54px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.45rem;
+        flex-shrink: 0;
+        transition: transform 0.3s ease;
+    }
+
+    .kpi-card:hover .kpi-icon-wrapper {
+        transform: scale(1.1) rotate(3deg);
+    }
+
+    /* Colors and soft backgrounds for icons */
+    .kpi-revenue {
+        background: linear-gradient(135deg, rgba(91, 96, 229, 0.15), rgba(59, 130, 246, 0.1));
+        color: #5b60e5;
+    }
+
+    .kpi-orders {
+        background: linear-gradient(135deg, rgba(44, 203, 118, 0.15), rgba(16, 185, 129, 0.1));
+        color: #2ccb76;
+    }
+
+    .kpi-products {
+        background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(99, 102, 241, 0.1));
+        color: #a855f7;
+    }
+
+    .kpi-pending {
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(239, 68, 68, 0.1));
+        color: #f59e0b;
+    }
+
+    .kpi-info {
         display: flex;
         flex-direction: column;
-        gap: 24px;
+        gap: 4px;
     }
 
+    .kpi-label {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+    }
+
+    .kpi-value {
+        font-size: 1.45rem;
+        font-weight: 800;
+        color: #0f172a;
+        letter-spacing: -0.5px;
+        line-height: 1.2;
+    }
+
+    /* Main Dashboard Grid */
     .dashboard-grid {
         display: grid;
         grid-template-columns: 1.6fr 1fr;
-        gap: 24px;
+        gap: 32px;
     }
 
     @media (max-width: 1024px) {
-        .top-stats-grid {
-            grid-template-columns: 1fr;
-        }
-        .earnings-card {
-            grid-column: span 1 !important;
-        }
         .dashboard-grid {
             grid-template-columns: 1fr;
-            gap: 20px;
+            gap: 24px;
         }
     }
 
     .left-col, .right-col {
         display: flex;
         flex-direction: column;
-        gap: 24px;
+        gap: 32px;
     }
 
-    /* Earnings Card (Minimalist) */
-    .earnings-card {
-        background: linear-gradient(135deg, #4f46e5, #4338ca);
-        color: #ffffff;
-        border-radius: 12px;
-        padding: 24px;
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        min-height: 180px;
-        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
-        grid-column: span 2;
+    /* Custom Card Styling */
+    .dashboard-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 24px;
+        padding: 28px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.01);
+        transition: box-shadow 0.3s ease;
     }
 
-    .earnings-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
+    .dashboard-card:hover {
+        box-shadow: var(--shadow-md);
     }
 
-    .earnings-title {
-        font-size: 0.8rem;
-        font-weight: 600;
-        color: rgba(255, 255, 255, 0.7);
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
-
-    .sparkline-container {
-        width: 100px;
-        height: 30px;
-        opacity: 0.7;
-    }
-
-    .earnings-value {
-        font-size: 1.85rem;
-        font-weight: 800;
-        letter-spacing: -0.5px;
-        margin-bottom: 6px;
-    }
-
-    .earnings-badge {
-        display: inline-flex;
-        align-items: center;
-        background-color: rgba(255, 255, 255, 0.12);
-        padding: 4px 10px;
-        border-radius: 6px;
-        font-size: 0.72rem;
-        font-weight: 600;
-        color: #ffffff;
-    }
-
-    /* Card Header Styling */
+    /* Card Header */
     .card-header-flex {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 20px;
+        margin-bottom: 24px;
+        padding-bottom: 16px;
         border-bottom: 1px solid #f1f5f9;
-        padding-bottom: 12px;
     }
 
     .card-header-flex h3 {
-        font-size: 1rem;
-        font-weight: 700;
-        color: #0f172a;
-    }
-
-    .card-link {
-        color: var(--primary-blue);
-        text-decoration: none;
-        font-size: 0.8rem;
-        font-weight: 600;
-    }
-
-    /* Lists */
-    .invoice-list, .project-list {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-    }
-
-    .invoice-item, .project-item {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding-bottom: 12px;
-        border-bottom: 1px solid #f1f5f9;
-    }
-
-    .invoice-item:last-child, .project-item:last-child {
-        border-bottom: none;
-        padding-bottom: 0;
-    }
-
-    .invoice-client, .project-left {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-    }
-
-    .client-avatar {
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        background-color: #f1f5f9;
-        color: #475569;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: 700;
-        font-size: 0.85rem;
-    }
-
-    .client-info h4, .project-details h4 {
-        font-size: 0.88rem;
-        font-weight: 600;
-        color: #1e293b;
-        margin-bottom: 1px;
-    }
-
-    .client-info p, .project-details p {
-        font-size: 0.75rem;
-        color: #64748b;
-    }
-
-    .invoice-meta {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-    }
-
-    .invoice-price, .project-price {
-        font-size: 0.88rem;
-        font-weight: 700;
-        color: #0f172a;
-    }
-
-    .banner-card {
-        background-color: #0f172a;
-        border-radius: 12px;
-        padding: 24px;
-        color: #ffffff;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
-    }
-
-    .banner-left {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-    }
-
-    .banner-icon {
-        width: 36px;
-        height: 36px;
-        background-color: rgba(255, 255, 255, 0.08);
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1rem;
-        color: #ffffff;
-    }
-
-    .banner-text h4 {
-        font-size: 0.9rem;
-        font-weight: 700;
-    }
-
-    .banner-text p {
-        font-size: 0.75rem;
-        color: #94a3b8;
-    }
-
-    .banner-btn {
-        background-color: var(--primary-blue);
-        color: #ffffff;
-        text-decoration: none;
-        padding: 8px 16px;
-        border-radius: 6px;
-        font-size: 0.8rem;
-        font-weight: 600;
-        transition: background-color 0.2s ease;
-    }
-
-    .banner-btn:hover {
-        background-color: var(--primary-blue-hover);
-    }
-
-    /* Mini Stats Card (Minimalist) */
-    .mini-stats-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 16px;
-    }
-
-    .mini-stat-card {
-        background-color: #ffffff;
-        border-radius: 12px;
-        padding: 24px;
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        border: 1px solid #e2e8f0;
-        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
-    }
-
-    .mini-stat-badge {
-        width: 44px;
-        height: 44px;
-        border-radius: 8px;
-        background-color: #f1f5f9;
-        color: #0f172a;
-        display: flex;
-        align-items: center;
-        justify-content: center;
         font-size: 1.1rem;
-        font-weight: 700;
-    }
-
-    .mini-stat-info h5 {
-        font-size: 0.88rem;
-        font-weight: 700;
-        color: #1e293b;
-        margin-bottom: 1px;
-    }
-
-    .mini-stat-info p {
-        font-size: 0.75rem;
-        color: #64748b;
-    }
-
-    /* Project Icon Style */
-    .project-icon {
-        width: 32px;
-        height: 32px;
-        background-color: #f1f5f9;
-        border-radius: 6px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.9rem;
-    }
-
-    /* Recommended Project Card (Minimalist) */
-    .recom-card {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .recom-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-    }
-
-    .recom-author {
+        font-weight: 800;
+        color: #0f172a;
+        letter-spacing: -0.3px;
         display: flex;
         align-items: center;
         gap: 8px;
     }
 
-    .recom-avatar {
-        width: 28px;
-        height: 28px;
-        border-radius: 50%;
-        background-color: #f1f5f9;
+    .card-link {
+        color: var(--primary-blue);
+        text-decoration: none;
+        font-size: 0.82rem;
+        font-weight: 700;
+        transition: color 0.2s ease;
+    }
+
+    .card-link:hover {
+        color: var(--primary-blue-hover);
+        text-decoration: underline;
+    }
+
+    /* Chart Container */
+    .chart-container {
+        position: relative;
+        height: 300px;
+        width: 100%;
+        margin-top: 12px;
+    }
+
+    /* Modern Table design inside card */
+    .table-container {
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #f1f5f9;
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .table th {
+        background-color: #f8fafc;
+        font-size: 0.75rem;
+        font-weight: 700;
         color: #475569;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 14px 16px;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .table td {
+        padding: 16px;
+        font-size: 0.85rem;
+        border-bottom: 1px solid #f1f5f9;
+        vertical-align: middle;
+    }
+
+    .table tbody tr {
+        transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .table tbody tr:hover {
+        background-color: #f8fafc !important;
+    }
+
+    /* Invoices client styling */
+    .client-avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+        color: #4338ca;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-weight: 600;
-        font-size: 0.7rem;
+        font-weight: 700;
+        font-size: 0.8rem;
     }
 
-    .recom-author-info h4 {
-        font-size: 0.8rem;
-        font-weight: 700;
+    /* Quick Actions Grid */
+    .quick-actions-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .action-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 20px;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        background-color: #f8fafc;
+        text-decoration: none;
         color: #1e293b;
-    }
-
-    .recom-author-info p {
-        font-size: 0.7rem;
-        color: #64748b;
-    }
-
-    .recom-badge {
-        background-color: rgba(91, 96, 229, 0.1);
-        color: var(--primary-blue);
-        font-size: 0.7rem;
-        font-weight: 600;
-        padding: 2px 8px;
-        border-radius: 4px;
-    }
-
-    .recom-title {
-        font-size: 0.95rem;
+        font-size: 0.82rem;
         font-weight: 700;
-        color: #0f172a;
-        line-height: 1.3;
+        text-align: center;
+        transition: all 0.2s ease;
     }
 
-    .recom-desc {
-        font-size: 0.8rem;
-        color: #64748b;
-        line-height: 1.4;
+    .action-btn:hover {
+        background-color: rgba(91, 96, 229, 0.05);
+        border-color: rgba(91, 96, 229, 0.2);
+        color: var(--primary-blue);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 16px -4px rgba(91, 96, 229, 0.1);
     }
 
-    .recom-footer {
+    .action-btn i {
+        font-size: 1.5rem;
+        color: var(--primary-blue);
+        transition: transform 0.2s ease;
+    }
+
+    .action-btn:hover i {
+        transform: scale(1.15);
+    }
+
+    /* Top Products / Catalog List */
+    .project-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .project-item {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-top: 6px;
-        border-top: 1px solid #f1f5f9;
-        padding-top: 12px;
+        padding: 12px;
+        border-radius: 12px;
+        border: 1px solid #f1f5f9;
+        transition: all 0.2s ease;
     }
 
-    .recom-price {
-        font-size: 0.95rem;
+    .project-item:hover {
+        border-color: #e2e8f0;
+        background-color: #f8fafc;
+        transform: translateX(4px);
+    }
+
+    .project-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .project-icon {
+        width: 38px;
+        height: 38px;
+        background-color: #f1f5f9;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+    }
+
+    .project-details h4 {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 2px;
+    }
+
+    .project-details p {
+        font-size: 0.75rem;
+        color: #64748b;
+    }
+
+    .project-price {
+        font-size: 0.88rem;
         font-weight: 800;
         color: #0f172a;
-    }
-
-    .recom-price span {
-        font-size: 0.7rem;
-        font-weight: 500;
-        color: #64748b;
-    }
-
-    .recom-pill {
-        border: 1px solid #e2e8f0;
-        background-color: #f8fafc;
-        padding: 2px 8px;
-        border-radius: 4px;
-        font-size: 0.7rem;
-        font-weight: 600;
-        color: #64748b;
     }
 </style>
 @endsection
 
 @section('content')
-<!-- Top Stats Row (3 Columns: Earnings col-span-2, Stats stacked in col-3) -->
+<!-- Top KPI Stats Row (4 Columns Grid) -->
 <div class="top-stats-grid">
-    <!-- Earnings Card -->
-    <div class="earnings-card">
-        <div class="earnings-header">
-            <span class="earnings-title">Earnings (Total Omset)</span>
-            <div class="sparkline-container">
-                <svg viewBox="0 0 100 30" width="100%" height="100%">
-                    <path d="M0 25 Q15 5, 30 18 T60 8 T90 22 T100 12" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" stroke-linecap="round"/>
-                </svg>
-            </div>
+    <!-- Stat 1: Total Omset -->
+    <div class="kpi-card kpi-card-revenue">
+        <div class="kpi-icon-wrapper kpi-revenue">
+            <i class="fa-solid fa-rupiah-sign"></i>
         </div>
-        <div class="earnings-body">
-            <div class="earnings-value">Rp {{ number_format($totalRevenue, 0, ',', '.') }}</div>
-            <div class="earnings-badge">
-                <i class="fa-solid fa-arrow-trend-up" style="margin-right: 6px;"></i>
-                <span>+10% since last month</span>
-            </div>
+        <div class="kpi-info">
+            <span class="kpi-label">Total Omset</span>
+            <div class="kpi-value">Rp {{ number_format($totalRevenue, 0, ',', '.') }}</div>
         </div>
     </div>
 
-    <!-- Stacked Mini Stats Column -->
-    <div class="mini-stats-stack">
-        <!-- Stat 1: Total Orders -->
-        <div class="mini-stat-card">
-            <div class="mini-stat-badge">
-                {{ $totalOrders }}
-            </div>
-            <div class="mini-stat-info">
-                <h5>Total Orders</h5>
-                <p>In top 30% of sales activity</p>
-            </div>
+    <!-- Stat 2: Total Orders -->
+    <div class="kpi-card kpi-card-orders">
+        <div class="kpi-icon-wrapper kpi-orders">
+            <i class="fa-solid fa-file-invoice-dollar"></i>
         </div>
+        <div class="kpi-info">
+            <span class="kpi-label">Total Orders</span>
+            <div class="kpi-value">{{ $totalOrders }}</div>
+        </div>
+    </div>
 
-        <!-- Stat 2: Total Products -->
-        <div class="mini-stat-card">
-            <div class="mini-stat-badge">
-                {{ $totalProducts }}
-            </div>
-            <div class="mini-stat-info">
-                <h5>Total Products</h5>
-                <p>Active items in database</p>
-            </div>
+    <!-- Stat 3: Total Products -->
+    <div class="kpi-card kpi-card-products">
+        <div class="kpi-icon-wrapper kpi-products">
+            <i class="fa-solid fa-box"></i>
+        </div>
+        <div class="kpi-info">
+            <span class="kpi-label">Total Produk</span>
+            <div class="kpi-value">{{ $totalProducts }}</div>
+        </div>
+    </div>
+
+    <!-- Stat 4: Pending Orders -->
+    <div class="kpi-card kpi-card-pending">
+        <div class="kpi-icon-wrapper kpi-pending">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+        </div>
+        <div class="kpi-info">
+            <span class="kpi-label">Order Pending</span>
+            <div class="kpi-value">{{ $pendingOrders }}</div>
         </div>
     </div>
 </div>
 
-<!-- Bottom Content Grid -->
+<!-- Bottom Layout Grid -->
 <div class="dashboard-grid">
-    <!-- Left Column -->
+    <!-- Left Column (Analytics and Transactions) -->
     <div class="left-col">
-        <!-- Recent Invoices (Recent Orders) -->
-        <div class="card recent-invoices-card">
+        <!-- Sales Trend Graph (Chart.js) -->
+        <div class="dashboard-card sales-chart-card">
             <div class="card-header-flex">
-                <h3>Recent Invoices</h3>
-                <a href="{{ route('admin.orders') }}" class="card-link">See all invoices</a>
+                <h3><i class="fa-solid fa-chart-line" style="color: var(--primary-blue);"></i> Tren Penjualan {{ date('Y') }}</h3>
+                <span class="card-link" style="cursor: default;">Laporan Omset Bulanan</span>
+            </div>
+            <div class="chart-container">
+                <canvas id="revenueChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Recent Invoices (Tabel Modern) -->
+        <div class="dashboard-card recent-invoices-card">
+            <div class="card-header-flex">
+                <h3><i class="fa-solid fa-receipt" style="color: #6366f1;"></i> Transaksi Terbaru</h3>
+                <a href="{{ route('admin.orders') }}" class="card-link">Semua Transaksi</a>
             </div>
 
             @if($recentOrders->isEmpty())
                 <p style="color: var(--text-muted); text-align: center; padding: 24px; font-size: 0.9rem;">Belum ada invoice pesanan masuk.</p>
             @else
-                <div class="invoice-list">
-                    @foreach($recentOrders->take(4) as $order)
-                        @php
-                            $initials = '';
-                            $parts = explode(' ', $order->user->name);
-                            $initials .= strtoupper(substr($parts[0], 0, 1));
-                            if (count($parts) > 1) {
-                                $initials .= strtoupper(substr($parts[1], 0, 1));
-                            }
-                        @endphp
-                        <div class="invoice-item">
-                            <div class="invoice-client">
-                                <div class="client-avatar">
-                                    {{ $initials }}
-                                </div>
-                                <div class="client-info">
-                                    <h4>{{ $order->user->name }}</h4>
-                                    <p>{{ $order->order_number }}</p>
-                                </div>
-                            </div>
-                            <div class="invoice-meta">
-                                <span class="status-badge status-{{ $order->status }}">
-                                    {{ ucfirst($order->status) }}
-                                </span>
-                                <div class="invoice-price">
-                                    Rp {{ number_format($order->total_price, 0, ',', '.') }}
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Pelanggan</th>
+                                <th>No. Invoice</th>
+                                <th>Status</th>
+                                <th style="text-align: right;">Total</th>
+                                <th style="text-align: center; width: 90px;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($recentOrders as $order)
+                                @php
+                                    $initials = '';
+                                    $parts = explode(' ', $order->user->name);
+                                    $initials .= strtoupper(substr($parts[0], 0, 1));
+                                    if (count($parts) > 1) {
+                                        $initials .= strtoupper(substr($parts[1], 0, 1));
+                                    }
+                                @endphp
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 10px;">
+                                            <div class="client-avatar">
+                                                {{ $initials }}
+                                            </div>
+                                            <span style="font-weight: 700; color: #1e293b;">{{ $order->user->name }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span style="font-family: monospace; font-size: 0.85rem; color: #64748b; font-weight: 500;">
+                                            {{ $order->order_number }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="status-badge status-{{ $order->status }}" style="font-size: 0.72rem; padding: 4px 10px;">
+                                            {{ ucfirst($order->status) }}
+                                        </span>
+                                    </td>
+                                    <td style="text-align: right; font-weight: 800; color: #0f172a;">
+                                        Rp {{ number_format($order->total_price, 0, ',', '.') }}
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <a href="{{ route('admin.orders') }}#order-{{ $order->id }}" class="btn btn-outline btn-sm" style="padding: 0 10px; height: 28px; font-size: 0.75rem; border-radius: 6px;">
+                                            Detail
+                                        </a>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
                 </div>
             @endif
         </div>
-
-        <!-- Engage Banner -->
-        <div class="banner-card">
-            <div class="banner-left">
-                <div class="banner-icon">
-                    <i class="fa-brands fa-whatsapp"></i>
-                </div>
-                <div class="banner-text">
-                    <h4>Hubungi Pelanggan</h4>
-                    <p>Sambungkan layanan ke admin melalui chat WhatsApp</p>
-                </div>
-            </div>
-            <a href="https://wa.me/6281239334764" target="_blank" class="banner-btn">Chat Sekarang</a>
-        </div>
     </div>
 
-    <!-- Right Column -->
+    <!-- Right Column (Utilities and Catalog Info) -->
     <div class="right-col">
-        <!-- Your Projects (Catalog Quickview) -->
-        <div class="card projects-card">
+        <!-- Quick Actions Panel -->
+        <div class="dashboard-card quick-actions-card">
             <div class="card-header-flex">
-                <h3>Your Projects</h3>
-                <a href="{{ route('admin.products') }}" class="card-link">See all projects</a>
+                <h3><i class="fa-solid fa-wand-magic-sparkles" style="color: var(--primary-blue);"></i> Aksi Cepat</h3>
+            </div>
+            <div class="quick-actions-grid">
+                <a href="{{ route('admin.products.create') }}" class="action-btn">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Tambah Produk</span>
+                </a>
+                <a href="{{ route('admin.orders') }}" class="action-btn">
+                    <i class="fa-solid fa-file-invoice"></i>
+                    <span>Kelola Invoice</span>
+                </a>
+                <a href="{{ route('admin.report') }}" class="action-btn">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Laporan Penjualan</span>
+                </a>
+                <a href="https://wa.me/6281239334764" target="_blank" class="action-btn">
+                    <i class="fa-brands fa-whatsapp" style="color: #25d366;"></i>
+                    <span>Hubungi WA</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Top Selling Products (Produk Terlaris) -->
+        <div class="dashboard-card products-card">
+            <div class="card-header-flex">
+                <h3><i class="fa-solid fa-fire" style="color: #f59e0b;"></i> Produk Terlaris</h3>
+                <a href="{{ route('admin.products') }}" class="card-link">Lihat Katalog</a>
             </div>
 
-            @php
-                $topProducts = \App\Models\Product::with('category')->latest()->take(2)->get();
-            @endphp
-
             @if($topProducts->isEmpty())
-                <p style="color: var(--text-muted); text-align: center; padding: 12px; font-size: 0.85rem;">Belum ada katalog produk.</p>
+                <p style="color: var(--text-muted); text-align: center; padding: 12px; font-size: 0.85rem;">Belum ada katalog produk terjual.</p>
             @else
                 <div class="project-list">
                     @foreach($topProducts as $prod)
@@ -530,7 +538,7 @@
                                 </div>
                                 <div class="project-details">
                                     <h4>{{ $prod->name }}</h4>
-                                    <p>{{ $prod->category->name }}</p>
+                                    <p>{{ $prod->category->name }} &bull; <span style="color: var(--primary-blue); font-weight: 700;">{{ $prod->total_sold }} terjual</span></p>
                                 </div>
                             </div>
                             <div class="project-right">
@@ -541,28 +549,116 @@
                 </div>
             @endif
         </div>
-
-        <!-- Recommended Project -->
-        <div class="card recom-card">
-            <div class="recom-header">
-                <div class="recom-author">
-                    <div class="recom-avatar">BL</div>
-                    <div class="recom-author-info">
-                        <h4>Budi Luhur Bot</h4>
-                        <p>Updated Just Now</p>
-                    </div>
-                </div>
-                <span class="recom-badge">Promo</span>
-            </div>
-            
-            <h3 class="recom-title">Paket CCTV Hikvision 4 Kamera + Jasa Pasang</h3>
-            <p class="recom-desc">Paket CCTV lengkap paling laris! Free jasa instalasi & setup online ke smartphone Anda.</p>
-            
-            <div class="recom-footer">
-                <div class="recom-price">Rp 2.750K <span>/ paket</span></div>
-                <span class="recom-pill">Best Seller</span>
-            </div>
-        </div>
     </div>
 </div>
+@endsection
+
+@section('extra-scripts')
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('revenueChart').getContext('2d');
+        const monthlyData = @json($monthlyRevenue);
+        
+        // Dynamic gradient backdrop for chart curve
+        const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+        gradient.addColorStop(0, 'rgba(91, 96, 229, 0.3)');
+        gradient.addColorStop(1, 'rgba(91, 96, 229, 0.0)');
+        
+        const myChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
+                datasets: [{
+                    label: 'Omset Penjualan (Rp)',
+                    data: monthlyData,
+                    borderColor: '#5b60e5',
+                    backgroundColor: gradient,
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.35,
+                    pointBackgroundColor: '#5b60e5',
+                    pointBorderColor: '#ffffff',
+                    pointBorderWidth: 2.5,
+                    pointRadius: 5,
+                    pointHoverRadius: 7
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        padding: 12,
+                        cornerRadius: 8,
+                        titleFont: {
+                            family: 'Plus Jakarta Sans',
+                            size: 12,
+                            weight: 'bold'
+                        },
+                        bodyFont: {
+                            family: 'Plus Jakarta Sans',
+                            size: 13
+                        },
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.y !== null) {
+                                    label += new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(context.parsed.y);
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        grid: {
+                            borderDash: [5, 5],
+                            color: '#e2e8f0',
+                            drawBorder: false
+                        },
+                        ticks: {
+                            callback: function(value, index, values) {
+                                if (value >= 1000000) {
+                                    return 'Rp ' + (value / 1000000).toFixed(1).replace('.0', '') + 'M';
+                                } else if (value >= 1000) {
+                                    return 'Rp ' + (value / 1000).toFixed(0) + 'k';
+                                }
+                                return 'Rp ' + value;
+                            },
+                            font: {
+                                family: 'Plus Jakarta Sans',
+                                size: 11,
+                                weight: 500
+                            },
+                            color: '#64748b',
+                            padding: 8
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            font: {
+                                family: 'Plus Jakarta Sans',
+                                size: 11,
+                                weight: 500
+                            },
+                            color: '#64748b',
+                            padding: 8
+                        }
+                    }
+                }
+            }
+        });
+    });
+</script>
 @endsection
