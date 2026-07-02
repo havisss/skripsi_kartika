@@ -65,16 +65,9 @@
             </div>
 
             <div>
-                <h4 style="font-weight: 700; margin-bottom: 16px; color: var(--primary); font-size: 1.1rem; border-left: 4px solid var(--secondary); padding-left: 12px;">Lokasi Instalasi</h4>
+                <h4 style="font-weight: 700; margin-bottom: 16px; color: var(--primary); font-size: 1.1rem; border-left: 4px solid var(--secondary); padding-left: 12px;">Alamat Instalasi</h4>
                 <div style="padding-left: 16px;">
-                    <p style="font-size: 0.95rem; margin-bottom: 12px;"><strong style="color: var(--text-primary); display:inline-block; width: 120px;">Area/Kota:</strong> <span style="color: var(--text-secondary);">{{ $order->shipping_city }}</span></p>
-                    <p style="font-size: 0.95rem; margin-bottom: 12px; line-height: 1.5; display: flex;"><strong style="color: var(--text-primary); display:inline-block; width: 120px; flex-shrink: 0;">Alamat Detail:</strong> <span style="color: var(--text-secondary);">{{ $order->shipping_address }}</span></p>
-                    @if($order->shipping_code)
-                        <div style="margin-top: 16px; padding: 12px; background-color: var(--success-bg); border: 1px solid #A7F3D0; border-radius: var(--radius-sm); color: var(--success); font-weight: 700; font-size: 0.95rem; display: flex; align-items: center; gap: 8px;">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
-                            Kode Referensi Logistik: {{ $order->shipping_code }}
-                        </div>
-                    @endif
+                    <p style="font-size: 0.95rem; margin-bottom: 12px; line-height: 1.5; display: flex;"><strong style="color: var(--text-primary); display:inline-block; width: 120px; flex-shrink: 0;">Alamat Lengkap:</strong> <span style="color: var(--text-secondary);">{{ $order->shipping_address }}</span></p>
                 </div>
             </div>
         </div>
@@ -119,22 +112,6 @@
                             </td>
                         </tr>
                     @endforeach
-                    <!-- Subtotal -->
-                    <tr>
-                        <td colspan="3" style="border: none;"></td>
-                        <td style="text-align: right; font-weight: 600; color: var(--text-secondary);">Subtotal Produk</td>
-                        <td style="text-align: right; font-weight: 700; color: var(--text-primary);">
-                            Rp {{ number_format($productTotal, 0, ',', '.') }}
-                        </td>
-                    </tr>
-                    <!-- Shipping -->
-                    <tr>
-                        <td colspan="3" style="border: none;"></td>
-                        <td style="text-align: right; font-weight: 600; color: var(--text-secondary);">Mobilisasi/Logistik</td>
-                        <td style="text-align: right; font-weight: 700; color: var(--primary);">
-                            Rp {{ number_format($order->shipping_cost, 0, ',', '.') }}
-                        </td>
-                    </tr>
                     <!-- Total -->
                     <tr>
                         <td colspan="3" style="border: none;"></td>
@@ -149,33 +126,174 @@
 
         <!-- Payment Info -->
         @if($order->status == 'paid' || $order->status == 'shipping' || $order->status == 'completed')
-            <div class="alert alert-success" style="align-items: center;">
+            <div class="alert alert-success" style="align-items: center; display: flex; gap: 12px; margin-top: 24px; padding: 16px; background-color: var(--success-bg); border: 1px solid #A7F3D0; border-radius: var(--radius-md); color: var(--success);">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
                 <div style="flex-grow: 1;">
-                    <strong>Pembayaran Terkonfirmasi:</strong> Transaksi lunas via <em>{{ strtoupper($order->payment_method) }}</em>. Kode Token Gateway: <code style="background: rgba(255,255,255,0.5); padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(16,185,129,0.3);">{{ $order->payment_token }}</code>.
+                    <strong>Pembayaran Terkonfirmasi:</strong> Transaksi lunas via <em>{{ strtoupper($order->payment_method ?? 'Transfer Bank Manual') }}</em>.
                 </div>
             </div>
+            
+            @if($order->payment_proof)
+                <div style="margin-top: 24px; border-top: 1px solid var(--border); padding-top: 20px;">
+                    <h5 style="font-weight: 700; margin-bottom: 12px; color: var(--text-primary);">Bukti Transfer Terverifikasi:</h5>
+                    <a href="{{ asset('storage/' . $order->payment_proof) }}" target="_blank" style="display: inline-block;">
+                        <img src="{{ asset('storage/' . $order->payment_proof) }}" alt="Bukti Transfer" style="max-width: 250px; border-radius: 8px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); display: block; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+                    </a>
+                </div>
+            @endif
         @endif
     </div>
 
-    <!-- Payment Gateway Simulation -->
-    @if($order->status == 'pending' && auth()->user()->isCustomer())
-        <div class="card reveal" style="padding: 32px; background-color: var(--primary); color: white; border-radius: var(--radius-lg); text-align: center; border: 1px solid var(--primary-hover);">
-            <div style="margin-bottom: 16px;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2" ry="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+    <!-- Manual Bank Transfer Payment Method -->
+    @if($order->status == 'pending')
+        @if(auth()->user()->isCustomer())
+            <div class="card reveal" style="padding: 32px; background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); margin-top: 32px;">
+                <h3 style="font-family: var(--font-heading); font-size: 1.35rem; margin-bottom: 20px; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 8px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--secondary);"><rect x="2" y="5" width="20" height="14" rx="2" ry="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+                    Instruksi Pembayaran (Transfer Bank Manual)
+                </h3>
+                <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 24px; line-height: 1.5;">
+                    Silakan lakukan transfer total pembayaran sebesar <strong style="color: var(--secondary); font-size: 1.05rem;">Rp {{ number_format($order->total_price, 0, ',', '.') }}</strong> ke salah satu rekening bank CV Budi Luhur Abadi di bawah ini:
+                </p>
+
+                <!-- Bank Accounts Grid -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 32px;">
+                    <!-- BCA -->
+                    <div style="padding: 20px; border: 1px solid var(--border); border-radius: var(--radius-md); background-color: var(--bg-surface-alt); position: relative;">
+                        <span style="font-size: 0.72rem; font-weight: 700; color: #1e3a8a; background-color: #dbeafe; padding: 4px 10px; border-radius: 12px; position: absolute; top: 16px; right: 16px;">BCA</span>
+                        <h4 style="font-weight: 700; margin-bottom: 8px; color: var(--primary);">Bank Central Asia</h4>
+                        <p style="font-family: monospace; font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
+                            018-999-1234
+                            <button onclick="copyToClipboard('018-999-1234', this)" style="background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 0.9rem;" title="Salin Rekening"><i class="fa-regular fa-copy"></i></button>
+                        </p>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">Atas Nama: <strong>CV Budi Luhur Abadi</strong></p>
+                    </div>
+
+                    <!-- Mandiri -->
+                    <div style="padding: 20px; border: 1px solid var(--border); border-radius: var(--radius-md); background-color: var(--bg-surface-alt); position: relative;">
+                        <span style="font-size: 0.72rem; font-weight: 700; color: #b45309; background-color: #fef3c7; padding: 4px 10px; border-radius: 12px; position: absolute; top: 16px; right: 16px;">MANDIRI</span>
+                        <h4 style="font-weight: 700; margin-bottom: 8px; color: var(--primary);">Bank Mandiri</h4>
+                        <p style="font-family: monospace; font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
+                            140-00-1887625-1
+                            <button onclick="copyToClipboard('140-00-1887625-1', this)" style="background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 0.9rem;" title="Salin Rekening"><i class="fa-regular fa-copy"></i></button>
+                        </p>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">Atas Nama: <strong>CV Budi Luhur Abadi</strong></p>
+                    </div>
+                </div>
+
+                <!-- Proof of Payment Upload Form -->
+                <div style="border-top: 1px solid var(--border); padding-top: 28px;">
+                    @if($order->payment_proof)
+                        <div class="alert alert-info" style="align-items: center; display: flex; gap: 12px; margin-bottom: 24px; padding: 16px; background-color: #EFF6FF; border: 1px solid #BFDBFE; border-radius: var(--radius-md); color: #1E40AF;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                            <div style="flex-grow: 1;">
+                                <strong>Bukti Transfer Terkirim:</strong> Bukti transfer Anda sudah berhasil diunggah dan saat ini sedang <strong>dalam proses verifikasi oleh Admin</strong>. Anda dapat mengunggah bukti baru di bawah jika ingin memperbaruinya.
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 28px;">
+                            <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 8px; text-transform: uppercase;">Bukti Transfer yang Diunggah:</span>
+                            <div style="display: inline-block; position: relative;">
+                                <a href="{{ asset('storage/' . $order->payment_proof) }}" target="_blank">
+                                    <img src="{{ asset('storage/' . $order->payment_proof) }}" alt="Bukti Transfer" style="max-height: 250px; border-radius: var(--radius-md); border: 1px solid var(--border); box-shadow: var(--shadow-sm);">
+                                </a>
+                            </div>
+                        </div>
+                    @endif
+
+                    <h4 style="font-weight: 700; margin-bottom: 12px; color: var(--primary); font-size: 1.05rem;">
+                        {{ $order->payment_proof ? 'Unggah Ulang Bukti Transfer' : 'Unggah Bukti Transfer' }}
+                    </h4>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 16px;">Format yang didukung: JPEG, JPG, PNG, WEBP (Maksimal 2MB).</p>
+
+                    <form action="{{ route('orders.upload_proof', $order->id) }}" method="POST" enctype="multipart/form-data">
+                        @csrf
+                        <div style="display: flex; flex-direction: column; gap: 12px; max-width: 480px;">
+                            <input type="file" name="payment_proof" accept="image/*" class="input" style="padding: 10px; border: 1px dashed var(--border); border-radius: var(--radius-sm); font-size: 0.9rem;" required>
+                            
+                            <button type="submit" class="btn btn-primary" style="align-self: flex-start; padding: 12px 24px; font-weight: 700;">
+                                {{ $order->payment_proof ? 'Perbarui Bukti Transfer' : 'Kirim Bukti Pembayaran' }}
+                            </button>
+                        </div>
+                    </form>
+                </div>
             </div>
-            <h3 style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 12px; font-weight: 700;">Simulasi Payment Gateway Terintegrasi</h3>
-            <p style="color: #94A3B8; font-size: 0.95rem; margin-bottom: 24px; max-width: 600px; margin-left: auto; margin-right: auto;">
-                Sistem e-commerce kami terhubung dengan Payment Gateway Midtrans (Sandbox). Klik tombol di bawah untuk mensimulasikan proses pembayaran lunas melalui sistem B2B payment kami.
-            </p>
             
-            <form action="{{ route('orders.pay', $order->id) }}" method="POST">
-                @csrf
-                <button type="submit" class="btn" style="background-color: white; color: var(--primary); padding: 14px 32px; font-size: 1.05rem; font-weight: 700; border-radius: var(--radius-pill);">
-                    Simulasikan Pembayaran Lunas (B2B Gateway)
-                </button>
-            </form>
-        </div>
+            <script>
+                function copyToClipboard(text, btn) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        const icon = btn.innerHTML;
+                        btn.innerHTML = '<i class="fa-solid fa-check" style="color: var(--success);"></i>';
+                        setTimeout(() => {
+                            btn.innerHTML = icon;
+                        }, 2000);
+                    });
+                }
+            </script>
+        @endif
+
+        <!-- Admin / Pimpinan Direct Approval Section -->
+        @if(auth()->user()->isAdmin() || auth()->user()->isPimpinan())
+            <div class="card reveal" style="padding: 32px; background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); margin-top: 32px;">
+                <h3 style="font-family: var(--font-heading); font-size: 1.35rem; margin-bottom: 20px; font-weight: 700; color: var(--primary);">
+                    Verifikasi Pembayaran & Review Pengajuan
+                </h3>
+                
+                @if($order->payment_proof)
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; align-items: start;">
+                        <div>
+                            <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 10px; text-transform: uppercase;">Bukti Transfer yang Dikirim User:</span>
+                            <a href="{{ asset('storage/' . $order->payment_proof) }}" target="_blank" style="display: block; text-align: center; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px; background: var(--bg-surface-alt);">
+                                <img src="{{ asset('storage/' . $order->payment_proof) }}" alt="Bukti Transfer" style="max-width: 100%; max-height: 400px; border-radius: var(--radius-sm); margin: 0 auto; display: block; object-fit: contain;">
+                                <span style="font-size: 0.8rem; color: var(--primary-blue); font-weight: 700; margin-top: 8px; display: block;">Klik untuk Memperbesar Gambar <i class="fa-solid fa-up-right-from-square"></i></span>
+                            </a>
+                        </div>
+                        
+                        <div style="padding-top: 10px;">
+                            <h4 style="font-weight: 700; margin-bottom: 12px; color: var(--primary);">Validasi Transaksi</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; margin-bottom: 24px;">
+                                Silakan periksa kebenaran bukti transfer di samping dengan dana masuk pada rekening bank. Jika dana sudah masuk dan sesuai, Anda dapat menyetujui transaksi ini.
+                            </p>
+                            
+                            @if(auth()->user()->isAdmin())
+                                <div style="display: flex; flex-direction: column; gap: 12px;">
+                                    <form action="{{ route('admin.orders.status', $order->id) }}" method="POST">
+                                        @csrf
+                                        <input type="hidden" name="status" value="paid">
+                                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px 24px; font-weight: 700; background-color: var(--success); border-color: var(--success); color: white; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                                            <i class="fa-solid fa-circle-check"></i> Setujui & Konfirmasi Lunas
+                                        </button>
+                                    </form>
+                                    
+                                    <form action="{{ route('admin.orders.status', $order->id) }}" method="POST">
+                                        @csrf
+                                        <input type="hidden" name="status" value="cancelled">
+                                        <button type="submit" class="btn btn-outline" style="width: 100%; padding: 14px 24px; font-weight: 700; color: #ef4444; border-color: #ef4444;" onclick="return confirm('Apakah Anda yakin ingin membatalkan dan menolak pengajuan ini?')">
+                                            <i class="fa-solid fa-ban"></i> Tolak & Batalkan Pesanan
+                                        </button>
+                                    </form>
+                                </div>
+                            @else
+                                <div style="padding: 16px; background-color: var(--bg-surface-alt); border-radius: var(--radius-md); border: 1px solid var(--border); font-size: 0.88rem; color: var(--text-secondary);">
+                                    <i class="fa-solid fa-info-circle" style="color: var(--primary-blue); margin-right: 4px;"></i> 
+                                    Sebagai <strong>Pimpinan</strong>, Anda hanya dapat memantau dokumen bukti pembayaran. Persetujuan dan pembaruan status pengajuan dilakukan oleh <strong>Admin</strong>.
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+                @else
+                    <div style="padding: 24px; text-align: center; border: 1px dashed var(--border); border-radius: var(--radius-md); color: var(--text-muted);">
+                        <i class="fa-solid fa-circle-info" style="font-size: 2rem; margin-bottom: 12px; color: var(--border);"></i>
+                        <p style="margin: 0; font-size: 0.95rem;">Pelanggan belum mengunggah bukti pembayaran untuk pengajuan ini.</p>
+                        @if(auth()->user()->isAdmin())
+                            <p style="font-size: 0.85rem; margin-top: 8px; color: var(--text-secondary);">
+                                Anda dapat memperbarui status pesanan secara manual melalui halaman <a href="{{ route('admin.orders') }}" style="color: var(--primary-blue); font-weight: 700;">Kelola Pesanan</a>.
+                            </p>
+                        @endif
+                    </div>
+                @endif
+            </div>
+        @endif
     @endif
 </div>
 @endsection

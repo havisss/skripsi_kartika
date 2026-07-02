@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Order;
 use App\Models\Product;
+use App\Models\Contact;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -164,16 +166,15 @@ class AdminController extends Controller
         
         $request->validate([
             'status' => 'required|in:pending,paid,shipping,completed,cancelled',
-            'shipping_code' => 'nullable|required_if:status,shipping|string|max:50',
-        ], [
-            'shipping_code.required_if' => 'Nomor resi wajib diisi jika status diubah ke Sedang Dikirim.',
         ]);
 
         $oldStatus = $order->status;
         $newStatus = $request->status;
 
-        // Perform stock reduction if status is updated to PAID manually by Admin
-        if ($oldStatus === 'pending' && $newStatus === 'paid') {
+        // Perform stock reduction if status transitions to confirmed (paid/shipping/completed)
+        $confirmedStatuses = ['paid', 'shipping', 'completed'];
+
+        if (!in_array($oldStatus, $confirmedStatuses) && in_array($newStatus, $confirmedStatuses)) {
             foreach ($order->items as $item) {
                 $product = $item->product;
                 if ($product->type != 'jasa' && !is_null($product->stock)) {
@@ -181,14 +182,23 @@ class AdminController extends Controller
                     $product->save();
                 }
             }
-            $order->payment_method = 'Konfirmasi Manual Admin';
+            if (is_null($order->payment_method)) {
+                $order->payment_method = 'Konfirmasi Manual Admin';
+            }
+        }
+        // Restore stock if it transitions back to pending/cancelled from a confirmed status
+        elseif (in_array($oldStatus, $confirmedStatuses) && !in_array($newStatus, $confirmedStatuses)) {
+            foreach ($order->items as $item) {
+                $product = $item->product;
+                if ($product->type != 'jasa' && !is_null($product->stock)) {
+                    $product->stock += $item->quantity;
+                    $product->save();
+                }
+            }
         }
 
         // Save status
         $order->status = $newStatus;
-        if ($newStatus === 'shipping') {
-            $order->shipping_code = $request->shipping_code;
-        }
         $order->save();
 
         return redirect()->back()->with('success', 'Status pesanan berhasil diperbarui.');
@@ -221,5 +231,35 @@ class AdminController extends Controller
         $totalSales = $orders->sum('total_price');
 
         return view('admin.report', compact('orders', 'totalSales', 'reportTitle', 'filterType', 'date', 'month', 'year'));
+    }
+
+    // --- Contact Messages ---
+    public function contacts()
+    {
+        $messages = Contact::latest()->get();
+        return view('admin.contacts.index', compact('messages'));
+    }
+
+    public function deleteContact($id)
+    {
+        $message = Contact::findOrFail($id);
+        $message->delete();
+        return redirect()->route('admin.contacts')->with('success', 'Pesan berhasil dihapus.');
+    }
+
+    // --- Customer Directory ---
+    public function customers()
+    {
+        $customers = User::where('role', 'customer')
+            ->with(['orders' => function($query) {
+                $query->latest();
+            }])
+            ->withCount(['orders' => function($query) {
+                $query->where('status', '!=', 'cancelled');
+            }])
+            ->latest()
+            ->get();
+
+        return view('admin.customers.index', compact('customers'));
     }
 }

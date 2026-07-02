@@ -33,6 +33,22 @@
                 @enderror
             </div>
 
+            <div style="margin-bottom: 24px;">
+                <label for="phone" class="form-label">Nomor HP / WhatsApp</label>
+                <input type="text" class="form-control" id="phone" name="phone" value="{{ old('phone') }}" required style="height:48px;" placeholder="Contoh: 081234567890">
+                @error('phone')
+                    <div style="color: var(--danger); font-size: 0.85rem; margin-top: 8px; font-weight:600;">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div style="margin-bottom: 24px;">
+                <label for="address" class="form-label">Alamat Lengkap Perusahaan</label>
+                <textarea class="form-control" id="address" name="address" required style="padding: 12px; font-family: inherit; font-size: 0.95rem; resize: vertical;" rows="3" placeholder="Tuliskan nama jalan, gedung, nomor kantor, RT/RW, kota, dsb.">{{ old('address') }}</textarea>
+                @error('address')
+                    <div style="color: var(--danger); font-size: 0.85rem; margin-top: 8px; font-weight:600;">{{ $message }}</div>
+                @enderror
+            </div>
+
             <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 32px;">
                 <div>
                     <label for="password" class="form-label">Kata Sandi</label>

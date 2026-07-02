@@ -27,7 +27,7 @@
                     <tr>
                         <th>No. Referensi (Invoice)</th>
                         <th>Tanggal Pengajuan</th>
-                        <th>Lokasi Instalasi</th>
+                        <th>Alamat Instalasi</th>
                         <th style="text-align: right;">Total Nilai</th>
                         <th style="width: 150px; text-align: center;">Status</th>
                         <th style="width: 120px; text-align: center;">Aksi</th>
@@ -42,8 +42,8 @@
                             <td style="color: var(--text-secondary);">
                                 {{ $order->created_at->format('d M Y, H:i') }}
                             </td>
-                            <td style="color: var(--text-secondary);">
-                                {{ $order->shipping_city }}
+                            <td style="color: var(--text-secondary); max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                {{ Str::limit($order->shipping_address, 35) }}
                             </td>
                             <td style="text-align: right; font-weight: 700; color: var(--text-primary);">
                                 Rp {{ number_format($order->total_price, 0, ',', '.') }}

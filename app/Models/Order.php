@@ -15,7 +15,8 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
     'status',
     'payment_method',
     'payment_token',
-    'shipping_code'
+    'shipping_code',
+    'payment_proof'
 ])]
 class Order extends Model
 {

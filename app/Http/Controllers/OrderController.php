@@ -52,11 +52,9 @@ class OrderController extends Controller
         $request->validate([
             'phone' => 'required|string|max:15',
             'shipping_address' => 'required|string',
-            'shipping_city' => 'required|string',
         ], [
             'phone.required' => 'Nomor HP/WhatsApp wajib diisi.',
             'shipping_address.required' => 'Alamat pengiriman wajib diisi.',
-            'shipping_city.required' => 'Kota tujuan pengiriman wajib diisi.',
         ]);
 
         // Calculate pricing
@@ -65,12 +63,8 @@ class OrderController extends Controller
             $productTotal += $item['price'] * $item['quantity'];
         }
 
-        // Get shipping rate from simulated RajaOngkir cities
-        $city = $request->shipping_city;
-        $shippingCost = isset($this->shippingRates[$city]) ? $this->shippingRates[$city] : 35000;
-
-        // Total price = products total + shipping cost
-        $totalPrice = $productTotal + $shippingCost;
+        // Total price = products total (no shipping cost)
+        $totalPrice = $productTotal;
 
         // Generate Invoice Number: INV-YYYYMMDD-RAND
         $orderNumber = 'INV-' . date('Ymd') . '-' . strtoupper(Str::random(6));
@@ -80,9 +74,9 @@ class OrderController extends Controller
             'user_id' => Auth::id(),
             'order_number' => $orderNumber,
             'total_price' => $totalPrice,
-            'shipping_cost' => $shippingCost,
+            'shipping_cost' => 0,
             'shipping_address' => $request->shipping_address,
-            'shipping_city' => $city,
+            'shipping_city' => null,
             'status' => 'pending',
             'payment_method' => null,
             'payment_token' => 'sim_tok_' . Str::random(12),
@@ -118,45 +112,44 @@ class OrderController extends Controller
         return view('orders.show', compact('order'));
     }
 
-    // Simulated payment via payment gateway (Midtrans sandbox simulation)
-    public function pay($id)
+    // Upload proof of payment for manual transfer
+    public function uploadProof(Request $request, $id)
     {
-        $order = Order::with('items.product')->findOrFail($id);
+        $order = Order::findOrFail($id);
 
-        // Access check: only owner can pay
+        // Access check: only owner can upload
         if (Auth::id() !== $order->user_id) {
             abort(403, 'Akses Ditolak');
         }
 
         if ($order->status !== 'pending') {
-            return redirect()->route('orders.show', $order->id)->with('error', 'Pesanan ini sudah dibayar atau dibatalkan.');
+            return redirect()->route('orders.show', $order->id)->with('error', 'Unggah bukti transfer hanya dapat dilakukan untuk pesanan yang berstatus pending.');
         }
 
-        // 1. Check stock availability again before processing payment
-        foreach ($order->items as $item) {
-            $product = $item->product;
-            if ($product->type != 'jasa' && !is_null($product->stock)) {
-                if ($product->stock < $item->quantity) {
-                    return redirect()->route('orders.show', $order->id)->with('error', "Pembayaran gagal! Stok produk {$product->name} saat ini tidak mencukupi.");
-                }
+        $request->validate([
+            'payment_proof' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
+        ], [
+            'payment_proof.required' => 'Berkas bukti transfer wajib diunggah.',
+            'payment_proof.image' => 'Berkas bukti transfer harus berupa gambar.',
+            'payment_proof.mimes' => 'Format gambar yang diperbolehkan adalah jpeg, png, jpg, atau webp.',
+            'payment_proof.max' => 'Ukuran maksimal berkas adalah 2MB.',
+        ]);
+
+        if ($request->hasFile('payment_proof')) {
+            // Delete old proof if it exists
+            if ($order->payment_proof) {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($order->payment_proof);
             }
+
+            // Store the file in 'payment_proofs' under 'public' disk
+            $path = $request->file('payment_proof')->store('payment_proofs', 'public');
+            
+            $order->update([
+                'payment_proof' => $path
+            ]);
         }
 
-        // 2. Perform Stock Reduction automatically upon successful payment
-        foreach ($order->items as $item) {
-            $product = $item->product;
-            if ($product->type != 'jasa' && !is_null($product->stock)) {
-                $product->stock = $product->stock - $item->quantity;
-                $product->save();
-            }
-        }
-
-        // 3. Update order status to paid (Lunas)
-        $order->status = 'paid';
-        $order->payment_method = 'Midtrans Virtual Account (Simulasi)';
-        $order->save();
-
-        return redirect()->route('orders.show', $order->id)->with('success', 'Pembayaran Berhasil! Status pesanan kini Lunas (Paid) dan stok barang otomatis dipotong.');
+        return redirect()->route('orders.show', $order->id)->with('success', 'Bukti transfer berhasil diunggah! Mohon menunggu verifikasi dari Admin.');
     }
 
     // Customer order list history

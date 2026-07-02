@@ -11,9 +11,8 @@ use Illuminate\Support\Facades\Route;
 // --- Public / Guest Routes ---
 Route::get('/', [ProductController::class, 'index'])->name('home');
 Route::get('/product/{slug}', [ProductController::class, 'show'])->name('product.show');
-Route::view('/layanan-it', 'pages.it')->name('layanan.it');
-Route::view('/tentang-kami', 'pages.about')->name('tentang');
 Route::view('/kontak', 'pages.contact')->name('kontak');
+Route::post('/kontak', [ProductController::class, 'storeContact'])->name('contact.store');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -43,7 +42,7 @@ Route::middleware(['auth'])->group(function () {
     // Checkout & Orders
     Route::get('/checkout', [OrderController::class, 'checkout'])->name('checkout');
     Route::post('/checkout/store', [OrderController::class, 'store'])->name('checkout.store');
-    Route::post('/order/{id}/pay', [OrderController::class, 'pay'])->name('orders.pay');
+    Route::post('/order/{id}/upload-proof', [OrderController::class, 'uploadProof'])->name('orders.upload_proof');
     Route::get('/orders', [OrderController::class, 'customerOrders'])->name('customer.orders');
 });
 
@@ -65,6 +64,13 @@ Route::middleware(['auth', 'admin'])->group(function () {
     
     // Admin Sales Reports
     Route::get('/admin/report', [AdminController::class, 'report'])->name('admin.report');
+
+    // Admin Contact Messages
+    Route::get('/admin/contacts', [AdminController::class, 'contacts'])->name('admin.contacts');
+    Route::delete('/admin/contacts/{id}', [AdminController::class, 'deleteContact'])->name('admin.contacts.delete');
+
+    // Admin Customers (Pelanggan)
+    Route::get('/admin/customers', [AdminController::class, 'customers'])->name('admin.customers');
 });
 
 // --- Pimpinan Only Routes ---

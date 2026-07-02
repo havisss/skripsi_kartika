@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\Contact;
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
@@ -39,5 +40,30 @@ class ProductController extends Controller
     {
         $product = Product::where('slug', $slug)->firstOrFail();
         return view('products.show', compact('product'));
+    }
+
+    public function storeContact(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255',
+            'subject' => 'required|string|max:255',
+            'message' => 'required|string',
+        ], [
+            'name.required' => 'Nama wajib diisi.',
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'subject.required' => 'Subjek wajib diisi.',
+            'message.required' => 'Pesan wajib diisi.',
+        ]);
+
+        Contact::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'subject' => $request->subject,
+            'message' => $request->message,
+        ]);
+
+        return redirect()->back()->with('success', 'Pesan Anda berhasil dikirim! Tim sales kami akan segera menghubungi Anda.');
     }
 }

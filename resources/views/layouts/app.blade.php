@@ -30,8 +30,6 @@
                     <li>
                         <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}">Solusi & Produk</a>
                     </li>
-                    <li><a href="{{ route('layanan.it') }}" class="nav-link {{ request()->routeIs('layanan.it') ? 'active' : '' }}">Layanan IT</a></li>
-                    <li><a href="{{ route('tentang') }}" class="nav-link {{ request()->routeIs('tentang') ? 'active' : '' }}">Tentang Kami</a></li>
                     <li><a href="{{ route('kontak') }}" class="nav-link {{ request()->routeIs('kontak') ? 'active' : '' }}">Kontak Sales</a></li>
                     
                     @auth
@@ -84,7 +82,7 @@
                     </form>
                 @else
                     <a href="{{ route('login') }}" class="btn btn-ghost btn-sm" style="font-weight:600;">Login</a>
-                    <a href="{{ route('register') }}" class="btn btn-primary btn-sm">Contact Sales</a>
+                    <a href="{{ route('kontak') }}" class="btn btn-primary btn-sm">Contact Sales</a>
                 @endauth
             </div>
 
@@ -101,8 +99,6 @@
     <div class="mobile-drawer" id="mobile-drawer">
         <ul class="nav-menu" style="flex-direction: column; display: flex; width: 100%; padding: 0; margin-bottom: 0;">
             <li><a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" style="font-size: 1.15rem; display: block; padding: 12px 0;">Solusi & Produk</a></li>
-            <li><a href="{{ route('layanan.it') }}" class="nav-link {{ request()->routeIs('layanan.it') ? 'active' : '' }}" style="font-size: 1.15rem; display: block; padding: 12px 0;">Layanan IT</a></li>
-            <li><a href="{{ route('tentang') }}" class="nav-link {{ request()->routeIs('tentang') ? 'active' : '' }}" style="font-size: 1.15rem; display: block; padding: 12px 0;">Tentang Kami</a></li>
             <li><a href="{{ route('kontak') }}" class="nav-link {{ request()->routeIs('kontak') ? 'active' : '' }}" style="font-size: 1.15rem; display: block; padding: 12px 0;">Kontak Sales</a></li>
             
             @auth
@@ -130,7 +126,7 @@
                 </form>
             @else
                 <a href="{{ route('login') }}" class="btn btn-outline" style="width: 100%; justify-content: center;">Login ke Portal</a>
-                <a href="{{ route('register') }}" class="btn btn-primary" style="width: 100%; justify-content: center;">Hubungi Konsultan</a>
+                <a href="{{ route('kontak') }}" class="btn btn-primary" style="width: 100%; justify-content: center;">Hubungi Konsultan</a>
             @endauth
         </div>
     </div>
@@ -196,7 +192,6 @@
                 <div class="footer-col">
                     <h4>Perusahaan</h4>
                     <ul class="footer-links">
-                        <li><a href="{{ route('tentang') }}">Tentang Kami</a></li>
                         <li><a href="#">Studi Kasus</a></li>
                         <li><a href="{{ route('kontak') }}">Kemitraan</a></li>
                         <li><a href="#">Karir</a></li>

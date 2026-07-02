@@ -31,7 +31,7 @@
             <!-- Badges -->
             <div style="display: flex; gap: 8px; margin-bottom: 24px;">
                 <span style="background-color: var(--info-bg); color: var(--info); font-size: 0.75rem; padding: 4px 12px; border-radius: var(--radius-pill); font-weight: 700;">
-                    {{ strtoupper($product->category) }}
+                    {{ strtoupper($product->category->name) }}
                 </span>
                 <span style="background-color: var(--success-bg); color: var(--success); font-size: 0.75rem; padding: 4px 12px; border-radius: var(--radius-pill); font-weight: 700;">
                     ENTERPRISE GRADE
@@ -55,7 +55,7 @@
             <!-- Stock Status -->
             <div style="margin-bottom: 32px; display: flex; align-items: center; gap: 12px; padding: 16px; background-color: var(--bg-main); border-radius: var(--radius-md); border: 1px solid var(--border);">
                 <span style="font-weight: 600; color: var(--text-primary);">Status Ketersediaan:</span>
-                @if($product->category == 'Jasa')
+                @if($product->type == 'jasa')
                     <span class="status-badge status-paid">Layanan Tersedia</span>
                 @else
                     @if($product->stock > 0)
@@ -71,14 +71,14 @@
             </div>
 
             <!-- Purchase Form -->
-            @if($product->category == 'Jasa' || $product->stock > 0)
+            @if($product->type == 'jasa' || $product->stock > 0)
                 <form action="{{ route('cart.add', $product->id) }}" method="POST" style="display: flex; gap: 16px; align-items: flex-end;">
                     @csrf
                     
                     <div style="width: 120px;">
                         <label for="quantity" class="form-label">Jumlah</label>
                         <input type="number" name="quantity" id="quantity" class="form-control" value="1" min="1" 
-                               @if($product->category != 'Jasa') max="{{ $product->stock }}" @endif style="padding: 12px; text-align: center; font-size:1.1rem; font-weight:600;">
+                               @if($product->type != 'jasa') max="{{ $product->stock }}" @endif style="padding: 12px; text-align: center; font-size:1.1rem; font-weight:600;">
                     </div>
 
                     <button type="submit" class="btn btn-primary" style="flex-grow: 1; padding: 14px 24px; font-size: 1.05rem; height: 50px;">

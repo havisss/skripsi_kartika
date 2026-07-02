@@ -549,17 +549,24 @@
                     </a>
                 </li>
                 <li>
+                    <a href="{{ route('admin.customers') }}" class="menu-link {{ request()->routeIs('admin.customers') ? 'active' : '' }}">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Pelanggan</span>
+                    </a>
+                </li>
+                <li>
                     <a href="{{ route('admin.report') }}" class="menu-link {{ request()->routeIs('admin.report') ? 'active' : '' }}">
                         <i class="fa-solid fa-chart-line"></i>
                         <span>Reports</span>
                     </a>
                 </li>
+                <li>
+                    <a href="{{ route('admin.contacts') }}" class="menu-link {{ request()->routeIs('admin.contacts') ? 'active' : '' }}">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>Pesan Masuk</span>
+                    </a>
+                </li>
             </ul>
-            
-            <div class="sidebar-help">
-                <p>Having troubles?</p>
-                <a href="https://wa.me/6281239334764" target="_blank">Contact us</a>
-            </div>
             
             <div class="sidebar-logout">
                 <form action="{{ route('logout') }}" method="POST">

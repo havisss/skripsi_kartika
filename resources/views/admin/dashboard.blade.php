@@ -506,9 +506,9 @@
                     <i class="fa-solid fa-chart-pie"></i>
                     <span>Laporan Penjualan</span>
                 </a>
-                <a href="https://wa.me/6281239334764" target="_blank" class="action-btn">
-                    <i class="fa-brands fa-whatsapp" style="color: #25d366;"></i>
-                    <span>Hubungi WA</span>
+                <a href="{{ route('admin.customers') }}" class="action-btn">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Daftar Pelanggan</span>
                 </a>
             </div>
         </div>

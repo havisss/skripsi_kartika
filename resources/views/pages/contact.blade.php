@@ -59,24 +59,43 @@
         <div class="card" style="padding: 32px; border: 1px solid var(--border);">
             <h3 style="font-family: var(--font-heading); color: var(--primary); font-size: 1.3rem; margin-bottom: 24px;">Kirim Pesan Ke Kami</h3>
             
-            <form onsubmit="event.preventDefault(); alert('Pesan berhasil terkirim. Tim sales kami akan segera menghubungi Anda.');">
+            @if(session('success'))
+                <div style="margin-bottom: 24px; padding: 16px; background-color: var(--success-bg); border: 1px solid #A7F3D0; border-radius: var(--radius-sm); color: var(--success); font-weight: 700; font-size: 0.95rem;">
+                    {{ session('success') }}
+                </div>
+            @endif
+
+            <form action="{{ route('contact.store') }}" method="POST">
+                @csrf
                 <div style="margin-bottom: 16px;">
                     <label class="form-label">Nama / Perusahaan</label>
-                    <input type="text" class="form-control" required>
+                    <input type="text" name="name" class="form-control" value="{{ old('name') }}" required>
+                    @error('name')
+                        <div style="color: var(--danger); font-size: 0.85rem; margin-top: 6px; font-weight: 600;">{{ $message }}</div>
+                    @enderror
                 </div>
                 <div style="margin-bottom: 16px;">
                     <label class="form-label">Email</label>
-                    <input type="email" class="form-control" required>
+                    <input type="email" name="email" class="form-control" value="{{ old('email') }}" required>
+                    @error('email')
+                        <div style="color: var(--danger); font-size: 0.85rem; margin-top: 6px; font-weight: 600;">{{ $message }}</div>
+                    @enderror
                 </div>
                 <div style="margin-bottom: 16px;">
                     <label class="form-label">Subjek</label>
-                    <input type="text" class="form-control" placeholder="Cth: Pengadaan CCTV Enterprise" required>
+                    <input type="text" name="subject" class="form-control" placeholder="Cth: Pengadaan CCTV Enterprise" value="{{ old('subject') }}" required>
+                    @error('subject')
+                        <div style="color: var(--danger); font-size: 0.85rem; margin-top: 6px; font-weight: 600;">{{ $message }}</div>
+                    @enderror
                 </div>
                 <div style="margin-bottom: 24px;">
                     <label class="form-label">Pesan / Detail Kebutuhan</label>
-                    <textarea class="form-control" rows="4" required style="resize: vertical;"></textarea>
+                    <textarea name="message" class="form-control" rows="4" required style="resize: vertical; padding: 12px; font-family: inherit; font-size: 0.95rem;">{{ old('message') }}</textarea>
+                    @error('message')
+                        <div style="color: var(--danger); font-size: 0.85rem; margin-top: 6px; font-weight: 600;">{{ $message }}</div>
+                    @enderror
                 </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">Kirim Permintaan</button>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; display: flex; justify-content: center;">Kirim Permintaan</button>
             </form>
         </div>
     </div>

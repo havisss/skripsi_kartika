@@ -35,19 +35,6 @@
                         </div>
                     </div>
 
-                    <!-- City Selection -->
-                    <div style="margin-bottom: 24px;">
-                        <label for="shipping_city" class="form-label">Area / Kota Instalasi</label>
-                        <select name="shipping_city" id="shipping_city" class="form-control" required style="height: 48px; appearance: none; background-image: url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"%23475569\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"6 9 12 15 18 9\"></polyline></svg>'); background-repeat: no-repeat; background-position: right 16px center;">
-                            <option value="" disabled selected>-- Pilih Lokasi --</option>
-                            @foreach($cities as $cityName => $rate)
-                                <option value="{{ $cityName }}" {{ old('shipping_city') == $cityName ? 'selected' : '' }}>
-                                    {{ $cityName }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
-
                     <div style="margin-bottom: 16px;">
                         <label for="shipping_address" class="form-label">Alamat Lengkap (Gedung/Kantor)</label>
                         <textarea name="shipping_address" id="shipping_address" class="form-control" placeholder="Tuliskan nama gedung, lantai, jalan, nomor, RT/RW, dsb." required rows="4" style="resize: vertical;">{{ old('shipping_address', $user->address) }}</textarea>
@@ -81,19 +68,9 @@
                         @endforeach
                     </div>
 
-                    <div style="display:flex; justify-content:space-between; margin-bottom: 16px; color: var(--text-secondary);">
-                        <span>Subtotal Perangkat/Jasa</span>
-                        <span style="font-weight: 600;">Rp {{ number_format($productTotal, 0, ',', '.') }}</span>
-                    </div>
-                    
-                    <div style="display:flex; justify-content:space-between; margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--border); color: var(--text-secondary);">
-                        <span>Estimasi Mobilisasi / Logistik</span>
-                        <span id="shipping-cost-display" style="font-weight: 600;">Rp 0</span>
-                    </div>
-
-                    <div style="display:flex; justify-content:space-between; margin-bottom: 32px;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border);">
                         <span style="font-weight: 700; color: var(--primary); font-size: 1.1rem;">Total Pengajuan</span>
-                        <span id="total-price-display" style="font-weight: 800; color: var(--secondary); font-size: 1.25rem;">
+                        <span style="font-weight: 800; color: var(--secondary); font-size: 1.25rem;">
                             Rp {{ number_format($productTotal, 0, ',', '.') }}
                         </span>
                     </div>
@@ -111,28 +88,4 @@
         </div>
     </form>
 </div>
-
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const rates = @json($cities);
-        const productTotal = {{ $productTotal }};
-        const citySelect = document.getElementById('shipping_city');
-        const shippingCostDisplay = document.getElementById('shipping-cost-display');
-        const totalPriceDisplay = document.getElementById('total-price-display');
-
-        function updateTotals() {
-            const selectedCity = citySelect.value;
-            const rate = rates[selectedCity] || 0;
-            
-            shippingCostDisplay.innerText = 'Rp ' + rate.toLocaleString('id-ID');
-            totalPriceDisplay.innerText = 'Rp ' + (productTotal + rate).toLocaleString('id-ID');
-        }
-
-        citySelect.addEventListener('change', updateTotals);
-        
-        if(citySelect.value) {
-            updateTotals();
-        }
-    });
-</script>
 @endsection

@@ -214,28 +214,42 @@
                             <td style="color: #475569; font-size: 0.85rem;">{{ $order->created_at->format('d/m/Y H:i') }}</td>
                             <td style="text-align: right; font-weight: 800; color: #0f172a;">Rp {{ number_format($order->total_price, 0, ',', '.') }}</td>
                             <td style="text-align: center;">
-                                <span class="status-badge status-{{ $order->status }}" style="font-size: 0.72rem; padding: 4px 10px;">
-                                    {{ ucfirst($order->status) }}
-                                </span>
+                                @if($order->status == 'pending' && $order->payment_proof)
+                                    <span class="status-badge" style="font-size: 0.72rem; padding: 4px 10px; background-color: rgba(245, 158, 11, 0.15); color: #d97706; font-weight: 700;">
+                                        Verifikasi Pembayaran
+                                    </span>
+                                @else
+                                    <span class="status-badge status-{{ $order->status }}" style="font-size: 0.72rem; padding: 4px 10px;">
+                                        {{ $order->status == 'pending' ? 'Belum Bayar' : ucfirst($order->status) }}
+                                    </span>
+                                @endif
                             </td>
                             <td>
-                                <form action="{{ route('admin.orders.status', $order->id) }}" method="POST" class="status-update-form">
-                                    @csrf
-                                    <select name="status" class="status-select" onchange="toggleResi(this, {{ $order->id }})">
-                                        <option value="pending" {{ $order->status == 'pending' ? 'selected' : '' }}>Belum Bayar</option>
-                                        <option value="paid" {{ $order->status == 'paid' ? 'selected' : '' }}>Lunas</option>
-                                        <option value="shipping" {{ $order->status == 'shipping' ? 'selected' : '' }}>Dikirim</option>
-                                        <option value="completed" {{ $order->status == 'completed' ? 'selected' : '' }}>Selesai</option>
-                                        <option value="cancelled" {{ $order->status == 'cancelled' ? 'selected' : '' }}>Batal</option>
-                                    </select>
-                                    
-                                    <!-- Shipping resi code input -->
-                                    <div id="resi-box-{{ $order->id }}" style="display: {{ $order->status == 'shipping' ? 'block' : 'none' }};">
-                                        <input type="text" name="shipping_code" id="resi-input-{{ $order->id }}" placeholder="Nomor Resi" value="{{ $order->shipping_code }}" class="resi-input">
-                                    </div>
-                                    
-                                    <button type="submit" class="btn-update">Update</button>
-                                </form>
+                                <div style="display: flex; flex-direction: column; gap: 8px;">
+                                    <form action="{{ route('admin.orders.status', $order->id) }}" method="POST" class="status-update-form" style="margin: 0; display: flex; gap: 8px; align-items: center;">
+                                        @csrf
+                                        <select name="status" class="status-select">
+                                            <option value="pending" {{ $order->status == 'pending' ? 'selected' : '' }}>Belum Bayar</option>
+                                            <option value="paid" {{ $order->status == 'paid' ? 'selected' : '' }}>Lunas</option>
+                                            <option value="shipping" {{ $order->status == 'shipping' ? 'selected' : '' }}>Dikirim</option>
+                                            <option value="completed" {{ $order->status == 'completed' ? 'selected' : '' }}>Selesai</option>
+                                            <option value="cancelled" {{ $order->status == 'cancelled' ? 'selected' : '' }}>Batal</option>
+                                        </select>
+                                        
+                                        <button type="submit" class="btn-update">Update</button>
+                                    </form>
+
+                                    @if($order->payment_proof)
+                                        <div>
+                                            <a href="{{ asset('storage/' . $order->payment_proof) }}" target="_blank" style="color: var(--primary-blue); font-weight: 700; font-size: 0.78rem; display: inline-flex; align-items: center; gap: 4px; text-decoration: none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:2px;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                                Lihat Bukti Transfer
+                                            </a>
+                                        </div>
+                                    @elseif($order->status == 'pending')
+                                        <span style="font-size: 0.75rem; color: #94a3b8; font-style: italic;">Belum upload bukti</span>
+                                    @endif
+                                </div>
                             </td>
                             <td style="text-align: center;">
                                 <a href="{{ route('orders.show', $order->id) }}" class="btn-detail">
@@ -249,19 +263,4 @@
         </div>
     </div>
 @endif
-
-<!-- JavaScript to show/hide Resi Input box conditionally -->
-<script>
-    function toggleResi(selectElem, orderId) {
-        const resiBox = document.getElementById('resi-box-' + orderId);
-        const resiInput = document.getElementById('resi-input-' + orderId);
-        if (selectElem.value === 'shipping') {
-            resiBox.style.display = 'block';
-            resiInput.setAttribute('required', 'required');
-        } else {
-            resiBox.style.display = 'none';
-            resiInput.removeAttribute('required');
-        }
-    }
-</script>
 @endsection
