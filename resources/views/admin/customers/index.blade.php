@@ -1,105 +1,91 @@
 @extends('layouts.admin')
 
-@section('title', 'Daftar Pelanggan')
+@section('title', 'Pelanggan')
 
 @section('content')
-<div class="card" style="border-radius: var(--radius-lg); border: 1px solid var(--border-color); padding: 32px; background-color: var(--card-bg); box-shadow: var(--shadow-sm); animation: fadeIn 0.4s ease;">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px;">
-        <div>
-            <h2 style="font-family: var(--font-heading); color: var(--text-main); font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px;">Daftar Pelanggan</h2>
-            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">Daftar akun pelanggan kemitraan beserta riwayat pengadaan mereka.</p>
-        </div>
-        <div style="background-color: rgba(91, 96, 229, 0.1); color: var(--primary-blue); font-weight: 700; font-size: 0.9rem; padding: 8px 16px; border-radius: var(--radius-sm); border: 1px solid rgba(91, 96, 229, 0.2);">
-            Total: {{ $customers->count() }} Pelanggan
-        </div>
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Pelanggan</h1>
+        <p class="page-subtitle">Daftar akun pelanggan terdaftar beserta total pengadaan dan riwayat transaksi.</p>
     </div>
+    <div class="page-header-actions">
+        <span class="period-meta">{{ $customers->count() }} pelanggan</span>
+    </div>
+</div>
 
+<section class="panel panel-tight">
     @if($customers->isEmpty())
-        <div style="text-align: center; padding: 64px 20px;">
-            <div style="display:inline-flex; align-items:center; justify-content:center; width:80px; height:80px; background-color:var(--bg-primary); border-radius:50%; margin-bottom:24px; color:var(--text-muted);">
-                <i class="fa-solid fa-users" style="font-size: 2.2rem;"></i>
-            </div>
-            <h3 style="font-weight: 700; color: var(--text-main); font-size: 1.3rem;">Belum Ada Pelanggan</h3>
-            <p style="color: var(--text-muted); margin-top: 8px;">Tidak ada akun pelanggan terdaftar saat ini.</p>
+        <div class="empty-state">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+            <p class="empty-state-title">Belum ada pelanggan</p>
+            <p class="empty-state-desc">Akun pelanggan yang mendaftar akan ditampilkan di sini.</p>
         </div>
     @else
-        <div class="table-container">
-            <table class="table">
+        <div class="table-scroll">
+            <table class="data-table">
                 <thead>
                     <tr>
-                        <th style="width: 200px;">Nama / Perwakilan</th>
-                        <th style="width: 150px;">Kontak</th>
-                        <th style="width: 250px;">Alamat Kantor</th>
-                        <th style="width: 130px; text-align: right;">Total Pengadaan</th>
-                        <th>Riwayat Transaksi</th>
+                        <th>Nama</th>
+                        <th>Kontak</th>
+                        <th>Alamat</th>
+                        <th class="col-right">Total pengadaan</th>
+                        <th>Riwayat transaksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     @foreach($customers as $customer)
                         @php
-                            // Calculate total expenditure (exclude cancelled orders)
                             $totalSpend = $customer->orders->where('status', '!=', 'cancelled')->sum('total_price');
                         @endphp
                         <tr>
-                            <td style="vertical-align: top;">
-                                <strong style="color: var(--text-main); display: block; font-size: 0.95rem;">{{ $customer->name }}</strong>
-                                <span style="font-size: 0.8rem; color: var(--text-muted);">Gabung: {{ $customer->created_at->format('d M Y') }}</span>
+                            <td class="cell-top">
+                                <span class="cell-primary">{{ $customer->name }}</span>
+                                <span class="cell-sub mono">Gabung {{ $customer->created_at->format('d/m/Y') }}</span>
                             </td>
-                            <td style="vertical-align: top; font-size: 0.88rem;">
-                                <a href="mailto:{{ $customer->email }}" style="color: var(--primary-blue); text-decoration: none; display: block; margin-bottom: 4px;">
-                                    <i class="fa-solid fa-envelope" style="margin-right: 4px; font-size: 0.8rem;"></i>{{ $customer->email }}
-                                </a>
+                            <td class="cell-top">
+                                <a href="mailto:{{ $customer->email }}" style="display: block;">{{ $customer->email }}</a>
                                 @if($customer->phone)
-                                    <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $customer->phone) }}" target="_blank" style="color: #25d366; text-decoration: none; font-weight: 600;">
-                                        <i class="fa-brands fa-whatsapp" style="margin-right: 4px; font-size: 0.9rem;"></i>{{ $customer->phone }}
-                                    </a>
+                                    <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $customer->phone) }}" target="_blank" rel="noopener noreferrer" class="cell-sub mono">{{ $customer->phone }}</a>
                                 @else
-                                    <span style="color: var(--text-muted); font-style: italic;">Tidak ada nomor</span>
+                                    <span class="cell-sub">Belum ada nomor</span>
                                 @endif
                             </td>
-                            <td style="vertical-align: top; color: var(--text-secondary); font-size: 0.88rem; line-height: 1.5;">
-                                {{ $customer->address ?? '-' }}
+                            <td class="cell-top" style="max-width: 240px;">{{ $customer->address ?? '—' }}</td>
+                            <td class="col-right cell-top">
+                                <span class="cell-price">Rp {{ number_format($totalSpend, 0, ',', '.') }}</span>
+                                <span class="cell-sub mono">{{ $customer->orders_count }} transaksi</span>
                             </td>
-                            <td style="text-align: right; vertical-align: top; font-weight: 700; color: var(--text-main); font-size: 0.95rem;">
-                                <span style="display: block;">Rp {{ number_format($totalSpend, 0, ',', '.') }}</span>
-                                <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: normal;">{{ $customer->orders_count }} Transaksi</span>
-                            </td>
-                            <td style="vertical-align: top;">
-                                <details style="cursor: pointer; font-size: 0.88rem; color: var(--text-main);">
-                                    <summary style="color: var(--primary-blue); font-weight: 600; outline: none; margin-bottom: 6px; user-select: none;">
-                                        Lihat Riwayat ({{ $customer->orders->count() }})
-                                    </summary>
+                            <td class="cell-top">
+                                <details class="row-details">
+                                    <summary>Riwayat ({{ $customer->orders->count() }})</summary>
                                     @if($customer->orders->isEmpty())
-                                        <div style="background-color: var(--bg-primary); padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); color: var(--text-muted); margin-top: 8px; cursor: default;">
-                                            Belum ada riwayat transaksi.
-                                        </div>
+                                        <div class="row-details-box">Belum ada transaksi.</div>
                                     @else
-                                        <div style="background-color: var(--bg-primary); padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); margin-top: 8px; cursor: default; overflow-x: auto;">
-                                            <table class="table" style="background: transparent; margin: 0; width: 100%;">
+                                        <div class="row-details-box" style="padding: 8px 10px;">
+                                            <table class="nested-table">
                                                 <thead>
                                                     <tr>
-                                                        <th style="font-size: 0.72rem; padding: 6px 8px;">Invoice</th>
-                                                        <th style="font-size: 0.72rem; padding: 6px 8px;">Tanggal</th>
-                                                        <th style="font-size: 0.72rem; padding: 6px 8px; text-align: right;">Total Nilai</th>
-                                                        <th style="font-size: 0.72rem; padding: 6px 8px; text-align: center;">Status</th>
-                                                        <th style="font-size: 0.72rem; padding: 6px 8px; text-align: center;">Aksi</th>
+                                                        <th>Invoice</th>
+                                                        <th>Tanggal</th>
+                                                        <th class="col-right">Total</th>
+                                                        <th>Status</th>
+                                                        <th></th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
                                                     @foreach($customer->orders as $order)
                                                         <tr>
-                                                            <td style="font-size: 0.78rem; padding: 8px; font-family: monospace; font-weight: 700; color: var(--primary-blue);">{{ $order->order_number }}</td>
-                                                            <td style="font-size: 0.78rem; padding: 8px; color: var(--text-secondary);">{{ $order->created_at->format('d/m/Y') }}</td>
-                                                            <td style="font-size: 0.78rem; padding: 8px; text-align: right; font-weight: 700; color: var(--text-main);">Rp {{ number_format($order->total_price, 0, ',', '.') }}</td>
-                                                            <td style="font-size: 0.78rem; padding: 8px; text-align: center;">
-                                                                <span class="status-badge status-{{ $order->status }}" style="font-size: 0.65rem; padding: 2px 8px; font-weight: 700;">
-                                                                    {{ $order->status == 'pending' ? 'Belum Bayar' : ucfirst($order->status) }}
+                                                            <td class="mono">{{ $order->order_number }}</td>
+                                                            <td class="mono">{{ $order->created_at->format('d/m/Y') }}</td>
+                                                            <td class="col-right mono">Rp {{ number_format($order->total_price, 0, ',', '.') }}</td>
+                                                            <td>
+                                                                <span class="status-pill status-{{ $order->status }}">
+                                                                    <span class="status-dot" aria-hidden="true"></span>
+                                                                    <span>{{ $order->status === 'pending' ? 'Belum bayar' : ucfirst($order->status) }}</span>
                                                                 </span>
                                                             </td>
-                                                            <td style="font-size: 0.78rem; padding: 8px; text-align: center;">
-                                                                <a href="{{ route('orders.show', $order->id) }}" class="btn btn-outline btn-sm" style="font-size: 0.7rem; height: auto; padding: 4px 8px;" target="_blank">
-                                                                    Detail
-                                                                </a>
+                                                            <td class="col-right">
+                                                                <a href="{{ route('orders.show', $order->id) }}" target="_blank" rel="noopener noreferrer">Detail</a>
                                                             </td>
                                                         </tr>
                                                     @endforeach
@@ -115,5 +101,5 @@
             </table>
         </div>
     @endif
-</div>
+</section>
 @endsection

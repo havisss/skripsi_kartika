@@ -57,7 +57,7 @@ class DatabaseSeeder extends Seeder
             'price' => 350000.00,
             'stock' => 30,
             'type' => 'barang',
-            'image' => null,
+            'image' => 'products/cctv-hikvision-2mp-indoor-dome.png',
         ]);
 
         Product::create([
@@ -68,7 +68,7 @@ class DatabaseSeeder extends Seeder
             'price' => 450000.00,
             'stock' => 15,
             'type' => 'barang',
-            'image' => null,
+            'image' => 'products/ip-camera-xiaomi-360-smart-home.png',
         ]);
 
         Product::create([
@@ -79,7 +79,7 @@ class DatabaseSeeder extends Seeder
             'price' => 16500000.00,
             'stock' => 5,
             'type' => 'barang',
-            'image' => null,
+            'image' => 'products/mesin-fotokopi-canon-ir-2006n.webp',
         ]);
 
         Product::create([
@@ -90,7 +90,7 @@ class DatabaseSeeder extends Seeder
             'price' => 125000.00,
             'stock' => null, // Jasa tidak memiliki stok
             'type' => 'jasa',
-            'image' => null,
+            'image' => 'products/jasa-pemasangan-cctv-per-kamera.jpg',
         ]);
 
         Product::create([
@@ -101,7 +101,7 @@ class DatabaseSeeder extends Seeder
             'price' => 2750000.00,
             'stock' => 10, // Paket perangkat keras yang memiliki stok terbatas
             'type' => 'paket',
-            'image' => null,
+            'image' => 'products/paket-cctv-hikvision-4-kamera-pasang.jpg',
         ]);
 
         Product::create([
@@ -112,7 +112,7 @@ class DatabaseSeeder extends Seeder
             'price' => 250000.00,
             'stock' => null, // Jasa tidak memiliki stok
             'type' => 'jasa',
-            'image' => null,
+            'image' => 'products/jasa-servis-maintenance-mesin-fotokopi.jpg',
         ]);
     }
 }

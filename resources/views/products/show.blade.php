@@ -1,96 +1,90 @@
 @extends('layouts.app')
 
-@section('title', $product->name . ' - Solusi Enterprise')
+@section('title', $product->name)
 
 @section('content')
-<div class="container reveal" style="padding: 40px 0;">
-    <!-- Breadcrumb -->
-    <div style="margin-bottom: 32px;">
-        <a href="{{ route('home') }}" class="btn btn-ghost" style="padding-left: 0;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px;"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-            Kembali ke Katalog
+<div class="product-detail-page">
+    <nav class="product-breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ route('home') }}#katalog" class="breadcrumb-back">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            <span>Kembali ke katalog</span>
         </a>
-    </div>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <span class="breadcrumb-current">{{ $product->category->name }}</span>
+    </nav>
 
-    <div class="product-card" style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; padding: 48px; border: none; box-shadow: var(--shadow-lg);">
-        
-        <!-- Left: Product Image -->
-        <div style="background-color: var(--bg-main); border-radius: var(--radius-lg); padding: 24px; display:flex; align-items:center; justify-content:center; border: 1px solid var(--border);">
+    <div class="product-detail-grid">
+        <div class="product-detail-media">
             @if($product->image)
-                <img src="{{ Storage::url($product->image) }}" alt="{{ $product->name }}" style="max-width: 100%; height: auto; border-radius: var(--radius-md); mix-blend-mode: multiply;">
+                <img src="{{ Storage::url($product->image) }}" alt="{{ $product->name }}">
             @else
-                <div style="color: var(--text-muted); font-weight: 600; display:flex; flex-direction:column; align-items:center; gap:16px;">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-                    <span>Gambar Tidak Tersedia</span>
+                <div class="product-detail-empty">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                    <span>Gambar produk belum tersedia</span>
                 </div>
             @endif
         </div>
 
-        <!-- Right: Product Info -->
-        <div style="display: flex; flex-direction: column;">
-            <!-- Badges -->
-            <div style="display: flex; gap: 8px; margin-bottom: 24px;">
-                <span style="background-color: var(--info-bg); color: var(--info); font-size: 0.75rem; padding: 4px 12px; border-radius: var(--radius-pill); font-weight: 700;">
-                    {{ strtoupper($product->category->name) }}
-                </span>
-                <span style="background-color: var(--success-bg); color: var(--success); font-size: 0.75rem; padding: 4px 12px; border-radius: var(--radius-pill); font-weight: 700;">
-                    ENTERPRISE GRADE
-                </span>
-            </div>
+        <div class="product-detail-body">
+            <span class="product-detail-category">{{ $product->category->name }}</span>
 
-            <h1 style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 800; line-height: 1.2; margin-bottom: 16px; color: var(--primary);">
-                {{ $product->name }}
-            </h1>
+            <h1 class="product-detail-title">{{ $product->name }}</h1>
 
-            <div style="font-size: 2.25rem; font-weight: 800; color: var(--secondary); margin-bottom: 32px;">
-                Rp {{ number_format($product->price, 0, ',', '.') }}
-            </div>
-
-            <!-- Description -->
-            <div style="margin-bottom: 32px; flex-grow: 1;">
-                <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary);">Deskripsi Spesifikasi:</h3>
-                <div style="color: var(--text-secondary); font-size: 1rem; line-height: 1.7; white-space: pre-line;">{{ $product->description }}</div>
-            </div>
-
-            <!-- Stock Status -->
-            <div style="margin-bottom: 32px; display: flex; align-items: center; gap: 12px; padding: 16px; background-color: var(--bg-main); border-radius: var(--radius-md); border: 1px solid var(--border);">
-                <span style="font-weight: 600; color: var(--text-primary);">Status Ketersediaan:</span>
-                @if($product->type == 'jasa')
-                    <span class="status-badge status-paid">Layanan Tersedia</span>
+            <div class="product-detail-price-row">
+                <div class="product-detail-price">Rp {{ number_format($product->price, 0, ',', '.') }}</div>
+                @if($product->type === 'jasa')
+                    <div class="product-stock stock-in">
+                        <span class="stock-dot" aria-hidden="true"></span>
+                        <span>Layanan tersedia</span>
+                    </div>
+                @elseif($product->stock > 0)
+                    <div class="product-stock stock-in">
+                        <span class="stock-dot" aria-hidden="true"></span>
+                        <span>Stok tersedia · {{ $product->stock }} unit</span>
+                    </div>
                 @else
-                    @if($product->stock > 0)
-                        <span class="status-badge status-paid">
-                            Stok Tersedia ({{ $product->stock }} unit)
-                        </span>
-                    @else
-                        <span class="status-badge status-cancelled">
-                            Stok Habis
-                        </span>
-                    @endif
+                    <div class="product-stock stock-out">
+                        <span class="stock-dot" aria-hidden="true"></span>
+                        <span>Stok habis</span>
+                    </div>
                 @endif
             </div>
 
-            <!-- Purchase Form -->
-            @if($product->type == 'jasa' || $product->stock > 0)
-                <form action="{{ route('cart.add', $product->id) }}" method="POST" style="display: flex; gap: 16px; align-items: flex-end;">
-                    @csrf
-                    
-                    <div style="width: 120px;">
-                        <label for="quantity" class="form-label">Jumlah</label>
-                        <input type="number" name="quantity" id="quantity" class="form-control" value="1" min="1" 
-                               @if($product->type != 'jasa') max="{{ $product->stock }}" @endif style="padding: 12px; text-align: center; font-size:1.1rem; font-weight:600;">
-                    </div>
+            <div class="product-detail-spec">
+                <h2>Spesifikasi &amp; keterangan</h2>
+                <div class="product-detail-desc">{{ $product->description }}</div>
+            </div>
 
-                    <button type="submit" class="btn btn-primary" style="flex-grow: 1; padding: 14px 24px; font-size: 1.05rem; height: 50px;">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px;"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-                        Tambahkan ke Pengadaan
-                    </button>
-                </form>
-            @else
-                <button class="btn btn-outline" style="width: 100%; padding: 14px; cursor: not-allowed; font-size: 1.05rem;" disabled>
-                    Hubungi Sales (Stok Habis)
-                </button>
-            @endif
+            <div class="product-detail-purchase">
+                @if($product->type === 'jasa' || $product->stock > 0)
+                    <form action="{{ route('cart.add', $product->id) }}" method="POST" class="purchase-form">
+                        @csrf
+                        <div class="purchase-qty">
+                            <label for="quantity" class="form-label">Jumlah</label>
+                            <input
+                                type="number"
+                                name="quantity"
+                                id="quantity"
+                                class="form-control purchase-qty-input"
+                                value="1"
+                                min="1"
+                                @if($product->type !== 'jasa') max="{{ $product->stock }}" @endif
+                            >
+                        </div>
+
+                        <button type="submit" class="btn btn-primary purchase-submit">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                            <span>Tambahkan ke pengadaan</span>
+                        </button>
+                    </form>
+                @else
+                    <div class="purchase-out-of-stock">
+                        <a href="{{ route('kontak') }}" class="btn btn-outline" style="width: 100%;">
+                            <span>Hubungi sales untuk pemesanan ulang</span>
+                        </a>
+                    </div>
+                @endif
+            </div>
         </div>
     </div>
 </div>

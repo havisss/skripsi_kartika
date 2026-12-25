@@ -1,74 +1,57 @@
 @extends('layouts.admin')
 
-@section('title', 'Pesan Masuk (Kontak)')
+@section('title', 'Pesan Masuk')
 
 @section('content')
-<div class="card" style="border-radius: var(--radius-lg); border: 1px solid var(--border-color); padding: 32px; background-color: var(--card-bg); box-shadow: var(--shadow-sm); animation: fadeIn 0.4s ease;">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px;">
-        <div>
-            <h2 style="font-family: var(--font-heading); color: var(--text-main); font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px;">Pesan Masuk Kontak Sales</h2>
-            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">Daftar pesan konsultasi dan penawaran dari pelanggan/instansi.</p>
-        </div>
-        <div style="background-color: rgba(91, 96, 229, 0.1); color: var(--primary-blue); font-weight: 700; font-size: 0.9rem; padding: 8px 16px; border-radius: var(--radius-sm); border: 1px solid rgba(91, 96, 229, 0.2);">
-            Total: {{ $messages->count() }} Pesan
-        </div>
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Pesan masuk</h1>
+        <p class="page-subtitle">Daftar pertanyaan konsultasi dan permintaan penawaran dari formulir kontak.</p>
     </div>
+    <div class="page-header-actions">
+        <span class="period-meta">{{ $messages->count() }} pesan</span>
+    </div>
+</div>
 
-    @if(session('success'))
-        <div class="alert alert-success">
-            <i class="fa-solid fa-circle-check" style="font-size: 1.1rem;"></i>
-            <span>{{ session('success') }}</span>
-        </div>
-    @endif
-
+<section class="panel panel-tight">
     @if($messages->isEmpty())
-        <div style="text-align: center; padding: 64px 20px;">
-            <div style="display:inline-flex; align-items:center; justify-content:center; width:80px; height:80px; background-color:var(--bg-primary); border-radius:50%; margin-bottom:24px; color:var(--text-muted);">
-                <i class="fa-solid fa-envelope-open" style="font-size: 2.2rem;"></i>
-            </div>
-            <h3 style="font-weight: 700; color: var(--text-main); font-size: 1.3rem;">Belum Ada Pesan</h3>
-            <p style="color: var(--text-muted); margin-top: 8px;">Kotak masuk Anda saat ini masih kosong.</p>
+        <div class="empty-state">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            <p class="empty-state-title">Kotak masuk kosong</p>
+            <p class="empty-state-desc">Pesan baru dari halaman kontak akan ditampilkan di sini.</p>
         </div>
     @else
-        <div class="table-container">
-            <table class="table">
+        <div class="table-scroll">
+            <table class="data-table">
                 <thead>
                     <tr>
-                        <th style="width: 160px;">Tanggal</th>
-                        <th style="width: 220px;">Pengirim</th>
-                        <th style="width: 240px;">Subjek</th>
-                        <th>Isi Pesan</th>
-                        <th style="width: 80px; text-align: center;">Aksi</th>
+                        <th>Tanggal</th>
+                        <th>Pengirim</th>
+                        <th>Subjek</th>
+                        <th>Isi pesan</th>
+                        <th class="col-center">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     @foreach($messages as $msg)
                         <tr>
-                            <td style="color: var(--text-muted); font-size: 0.85rem; vertical-align: top;">
-                                {{ $msg->created_at->format('d M Y, H:i') }}
+                            <td class="cell-date cell-top">{{ $msg->created_at->format('d/m/Y H:i') }}</td>
+                            <td class="cell-top">
+                                <span class="cell-primary">{{ $msg->name }}</span>
+                                <a href="mailto:{{ $msg->email }}" class="cell-sub">{{ $msg->email }}</a>
                             </td>
-                            <td style="vertical-align: top;">
-                                <strong style="color: var(--text-main); display: block; font-size: 0.9rem;">{{ $msg->name }}</strong>
-                                <a href="mailto:{{ $msg->email }}" style="font-size: 0.8rem; color: var(--primary-blue); text-decoration: none;">{{ $msg->email }}</a>
-                            </td>
-                            <td style="font-weight: 600; color: var(--text-main); vertical-align: top; font-size: 0.88rem;">
-                                {{ $msg->subject }}
-                            </td>
-                            <td style="vertical-align: top;">
-                                <details style="cursor: pointer; font-size: 0.88rem; color: var(--text-main);">
-                                    <summary style="color: var(--primary-blue); font-weight: 600; outline: none; margin-bottom: 6px; user-select: none;">Tampilkan Detail Pesan</summary>
-                                    <div style="background-color: var(--bg-primary); padding: 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); white-space: pre-line; line-height: 1.6; color: #334155; margin-top: 8px; cursor: default;">
-                                        {{ $msg->message }}
-                                    </div>
+                            <td class="cell-top cell-primary">{{ $msg->subject }}</td>
+                            <td class="cell-top">
+                                <details class="row-details">
+                                    <summary>Baca pesan</summary>
+                                    <div class="row-details-box">{{ $msg->message }}</div>
                                 </details>
                             </td>
-                            <td style="text-align: center; vertical-align: top;">
-                                <form action="{{ route('admin.contacts.delete', $msg->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus pesan ini?');" style="margin: 0;">
+                            <td class="col-center cell-top">
+                                <form action="{{ route('admin.contacts.delete', $msg->id) }}" method="POST" onsubmit="return confirm('Hapus pesan ini?')">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-danger btn-sm" style="padding: 6px 12px; height: auto;">
-                                        <i class="fa-solid fa-trash-can"></i>
-                                    </button>
+                                    <button type="submit" class="btn btn-danger-outline btn-sm">Hapus</button>
                                 </form>
                             </td>
                         </tr>
@@ -77,5 +60,5 @@
             </table>
         </div>
     @endif
-</div>
+</section>
 @endsection

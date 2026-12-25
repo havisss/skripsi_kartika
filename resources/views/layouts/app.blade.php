@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="CV Budi Luhur Abadi — Penyedia dan instalasi sistem keamanan CCTV, mesin fotokopi, jaringan kantor, komputer kasir, timbangan digital, serta servis di Bali.">
     <title>@yield('title', 'Beranda') — CV Budi Luhur Abadi</title>
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-bla.png') }}">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}?v={{ filemtime(public_path('css/style.css')) }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -13,9 +14,7 @@
     <header class="header">
         <div class="container navbar">
             <a href="{{ route('home') }}" class="brand">
-                <span class="brand-icon" aria-hidden="true">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-                </span>
+                <img src="{{ asset('images/logo-bla.png') }}" alt="Logo Budi Luhur Abadi" class="brand-logo" width="32" height="32">
                 <span class="brand-title">Budi Luhur Abadi</span>
             </a>
 
@@ -152,9 +151,7 @@
             <div class="footer-grid">
                 <div class="footer-brand">
                     <a href="{{ route('home') }}" class="brand">
-                        <span class="brand-icon" aria-hidden="true">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-                        </span>
+                        <img src="{{ asset('images/logo-bla.png') }}" alt="Logo Budi Luhur Abadi" class="brand-logo" width="32" height="32">
                         <span class="brand-title">Budi Luhur Abadi</span>
                     </a>
                     <p class="footer-desc">Penyedia dan instalasi perangkat keamanan CCTV, mesin fotokopi, jaringan kantor, serta layanan servis di Bali.</p>

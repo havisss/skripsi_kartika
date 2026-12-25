@@ -56,56 +56,73 @@
     </div>
 </section>
 
-<section class="clients-section" aria-label="Pelanggan kami">
+<section class="partners-section" aria-label="Pelanggan kami">
     <div class="container">
-        <div class="clients-header">
-            <p class="clients-label">Dipercaya untuk pengadaan dan perawatan perangkat di Bali</p>
-        </div>
-        <div class="clients-grid">
-            <div class="client-logo-item">
-                <svg viewBox="0 0 150 50" width="136" height="40" role="img" aria-label="J&amp;T Express">
-                    <text x="5" y="32" font-family="'IBM Plex Sans', sans-serif" font-weight="600" font-size="26" fill="#BE123C">J&amp;T</text>
-                    <rect x="68" y="15" width="72" height="18" rx="3" fill="#BE123C" />
-                    <text x="75" y="28" font-family="'IBM Plex Sans', sans-serif" font-weight="600" font-size="10" fill="#FFFFFF" letter-spacing="0.8">EXPRESS</text>
-                </svg>
-            </div>
+        <h2 class="partners-title">Pelanggan Kami</h2>
+    </div>
 
-            <div class="client-logo-item">
-                <svg viewBox="0 0 150 55" width="136" height="40" role="img" aria-label="Coco Mart">
-                    <circle cx="28" cy="26" r="18" fill="#10B981" />
-                    <path d="M28 8 C37 14, 37 26, 28 35 C19 26, 19 14, 28 8" fill="#F97316" />
-                    <text x="54" y="25" font-family="'IBM Plex Sans', sans-serif" font-weight="600" font-size="16" fill="#111827">coco</text>
-                    <text x="54" y="39" font-family="'IBM Plex Sans', sans-serif" font-weight="600" font-size="16" fill="#059669">mart</text>
-                </svg>
-            </div>
+    <div class="partner-marquee">
+        <div class="partner-marquee-track">
+            @for ($loopSet = 0; $loopSet < 2; $loopSet++)
+                <div class="partner-marquee-group" @if($loopSet === 1) aria-hidden="true" @endif>
+                    <!-- J&T Express -->
+                    <div class="partner-logo-item">
+                        <svg viewBox="0 0 150 50" width="150" height="45" role="img" aria-label="J&amp;T Express">
+                            <defs>
+                                <linearGradient id="jt-grad-{{ $loopSet }}" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#E11D48" />
+                                    <stop offset="100%" stop-color="#BE123C" />
+                                </linearGradient>
+                            </defs>
+                            <text x="5" y="32" font-family="'IBM Plex Sans', sans-serif" font-weight="800" font-style="italic" font-size="28" fill="url(#jt-grad-{{ $loopSet }})">J&amp;T</text>
+                            <rect x="72" y="16" width="70" height="18" rx="3" fill="#E11D48" />
+                            <text x="76" y="29" font-family="'IBM Plex Sans', sans-serif" font-weight="700" font-size="10" fill="#FFFFFF" letter-spacing="1">EXPRESS</text>
+                        </svg>
+                    </div>
 
-            <div class="client-logo-item">
-                <svg viewBox="0 0 150 50" width="136" height="40" role="img" aria-label="Bali United FC">
-                    <path d="M15 6 L35 6 L42 20 L25 44 L8 20 Z" fill="#1E293B" stroke="#D97706" stroke-width="2" />
-                    <path d="M12 18 L38 18 L33 34 L25 42 L17 34 Z" fill="#DC2626" />
-                    <path d="M20 18 L30 18 L27 34 L25 38 L23 34 Z" fill="#111827" />
-                    <text x="48" y="23" font-family="'IBM Plex Sans', sans-serif" font-weight="600" font-size="13" fill="#111827">BALI</text>
-                    <text x="48" y="36" font-family="'IBM Plex Sans', sans-serif" font-weight="600" font-size="12" fill="#B45309">UNITED</text>
-                </svg>
-            </div>
+                    <!-- Coco Mart -->
+                    <div class="partner-logo-item">
+                        <svg viewBox="0 0 150 55" width="150" height="45" role="img" aria-label="Coco Mart">
+                            <circle cx="28" cy="25" r="20" fill="#10B981" />
+                            <path d="M28 5 C38 12, 38 25, 28 35 C18 25, 18 12, 28 5" fill="#F97316" />
+                            <text x="54" y="24" font-family="'IBM Plex Sans', sans-serif" font-weight="700" font-size="16" fill="#1E293B">coco</text>
+                            <text x="54" y="38" font-family="'IBM Plex Sans', sans-serif" font-weight="700" font-size="16" fill="#10B981">mart</text>
+                        </svg>
+                    </div>
 
-            <div class="client-logo-item">
-                <svg viewBox="0 0 150 50" width="136" height="40" role="img" aria-label="Bali Zoo">
-                    <path d="M10 35 C15 25, 20 10, 32 12 C28 22, 35 28, 42 35 C35 38, 15 42, 10 35" fill="#0284C7" />
-                    <path d="M22 25 C25 20, 28 15, 36 17 C34 23, 38 27, 42 32 C38 34, 25 38, 22 25" fill="#D97706" opacity="0.85" />
-                    <text x="48" y="24" font-family="'IBM Plex Sans', sans-serif" font-weight="600" font-size="15" fill="#0284C7">BALI</text>
-                    <text x="48" y="38" font-family="'IBM Plex Sans', sans-serif" font-weight="600" font-size="15" fill="#4B5565">ZOO</text>
-                </svg>
-            </div>
+                    <!-- Bali United FC -->
+                    <div class="partner-logo-item">
+                        <svg viewBox="0 0 150 50" width="150" height="45" role="img" aria-label="Bali United FC">
+                            <path d="M15 5 L35 5 L42 20 L25 45 L8 20 Z" fill="#1E293B" stroke="#F59E0B" stroke-width="2" />
+                            <path d="M12 18 L38 18 L33 35 L25 43 L17 35 Z" fill="#EF4444" />
+                            <path d="M20 18 L30 18 L27 35 L25 39 L23 35 Z" fill="#000000" />
+                            <text x="48" y="23" font-family="'IBM Plex Sans', sans-serif" font-weight="700" font-size="13" fill="#0F172A">BALI</text>
+                            <text x="48" y="36" font-family="'IBM Plex Sans', sans-serif" font-weight="700" font-size="12" fill="#D97706" letter-spacing="1">UNITED</text>
+                            <text x="48" y="45" font-family="'IBM Plex Sans', sans-serif" font-weight="600" font-size="8" fill="#64748B">FC</text>
+                        </svg>
+                    </div>
 
-            <div class="client-logo-item">
-                <svg viewBox="0 0 160 50" width="136" height="40" role="img" aria-label="Angkasa Pura Logistics">
-                    <path d="M5 25 L15 15 L25 25 L15 35 Z" fill="#F97316" />
-                    <path d="M12 25 L22 15 L32 25 L22 35 Z" fill="#EA580C" />
-                    <text x="38" y="23" font-family="'IBM Plex Sans', sans-serif" font-weight="600" font-size="11" fill="#1E3A8A">AngkasaPura</text>
-                    <text x="38" y="35" font-family="'IBM Plex Sans', sans-serif" font-weight="500" font-size="10" fill="#C2410C">LOGISTICS</text>
-                </svg>
-            </div>
+                    <!-- Bali Zoo -->
+                    <div class="partner-logo-item">
+                        <svg viewBox="0 0 150 50" width="150" height="45" role="img" aria-label="Bali Zoo">
+                            <path d="M10 35 C15 25, 20 10, 32 12 C28 22, 35 28, 42 35 C35 38, 15 42, 10 35" fill="#0284C7" />
+                            <path d="M22 25 C25 20, 28 15, 36 17 C34 23, 38 27, 42 32 C38 34, 25 38, 22 25" fill="#F59E0B" opacity="0.8" />
+                            <text x="48" y="25" font-family="'IBM Plex Sans', sans-serif" font-weight="700" font-size="16" fill="#0284C7">BALI</text>
+                            <text x="48" y="38" font-family="'IBM Plex Sans', sans-serif" font-weight="800" font-size="16" fill="#64748B" letter-spacing="1">ZOO</text>
+                        </svg>
+                    </div>
+
+                    <!-- Angkasa Pura Logistics -->
+                    <div class="partner-logo-item">
+                        <svg viewBox="0 0 160 50" width="160" height="45" role="img" aria-label="Angkasa Pura Logistics">
+                            <path d="M5 25 L15 15 L25 25 L15 35 Z" fill="#F97316" />
+                            <path d="M12 25 L22 15 L32 25 L22 35 Z" fill="#EA580C" />
+                            <text x="38" y="22" font-family="'IBM Plex Sans', sans-serif" font-weight="700" font-size="10" fill="#1E3A8A">AngkasaPura</text>
+                            <text x="38" y="34" font-family="'IBM Plex Sans', sans-serif" font-weight="600" font-size="9" fill="#EA580C" letter-spacing="0.5">LOGISTICS</text>
+                        </svg>
+                    </div>
+                </div>
+            @endfor
         </div>
     </div>
 </section>

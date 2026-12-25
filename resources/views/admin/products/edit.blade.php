@@ -1,100 +1,99 @@
 @extends('layouts.admin')
 
-@section('title', 'Edit Produk ' . $product->name)
+@section('title', 'Edit ' . $product->name)
 
 @section('content')
-<div style="margin-bottom: 24px;">
-    <a href="{{ route('admin.products') }}" class="btn btn-outline btn-sm">
-        <i class="fa-solid fa-arrow-left"></i> Kembali ke Daftar Produk
-    </a>
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Edit produk &amp; jasa</h1>
+        <p class="page-subtitle">Perbarui informasi {{ $product->name }}.</p>
+    </div>
+    <div class="page-header-actions">
+        <a href="{{ route('admin.products') }}" class="btn btn-outline">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            <span>Kembali</span>
+        </a>
+    </div>
 </div>
 
-<div class="card" style="max-width: 720px;">
-    <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">Edit Produk & Jasa</h3>
-    <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 32px;">Perbarui detail produk atau paket jasa di bawah ini.</p>
+<section class="panel form-panel">
+    @if($errors->any())
+        <div class="alert alert-danger" style="margin-bottom: 20px;" role="alert">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+            <ul class="alert-list">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
-            @if($errors->any())
-                <div class="alert alert-danger" style="margin-bottom: 20px; padding: 12px 16px;">
-                    <span>❌</span>
-                    <ul style="list-style: none; margin: 0; padding: 0;">
-                        @foreach($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
+    <form action="{{ route('admin.products.update', $product->id) }}" method="POST" enctype="multipart/form-data">
+        @csrf
+        @method('PUT')
 
-            <form action="{{ route('admin.products.update', $product->id) }}" method="POST" enctype="multipart/form-data">
-                @csrf
-                @method('PUT')
-                
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-                    <!-- Name -->
-                    <div class="form-group" style="grid-column: span 2;">
-                        <label for="name" class="form-label">Nama Produk / Jasa / Paket</label>
-                        <input type="text" name="name" id="name" class="form-control" value="{{ old('name', $product->name) }}" required>
+        <div class="form-grid">
+            <div class="form-group form-span-2">
+                <label for="name" class="form-label">Nama produk / jasa / paket</label>
+                <input type="text" name="name" id="name" class="form-control" value="{{ old('name', $product->name) }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="category_id" class="form-label">Kategori</label>
+                <select name="category_id" id="category_id" class="form-control" required>
+                    @foreach($categories as $cat)
+                        <option value="{{ $cat->id }}" {{ old('category_id', $product->category_id) == $cat->id ? 'selected' : '' }}>
+                            {{ $cat->name }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="type" class="form-label">Tipe item</label>
+                <select name="type" id="type" class="form-control" required>
+                    <option value="barang" {{ old('type', $product->type) === 'barang' ? 'selected' : '' }}>Barang fisik</option>
+                    <option value="jasa" {{ old('type', $product->type) === 'jasa' ? 'selected' : '' }}>Jasa / layanan</option>
+                    <option value="paket" {{ old('type', $product->type) === 'paket' ? 'selected' : '' }}>Paket (barang + pasang)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="price" class="form-label">Harga satuan (Rp)</label>
+                <input type="number" name="price" id="price" class="form-control mono" value="{{ old('price', (int) $product->price) }}" required min="0">
+            </div>
+
+            <div class="form-group" id="stock-group">
+                <label for="stock" class="form-label">Stok</label>
+                <input type="number" name="stock" id="stock" class="form-control mono" value="{{ old('stock', $product->stock ?? 0) }}" min="0">
+            </div>
+
+            <div class="form-group form-span-2">
+                <label for="image" class="form-label">Gambar produk</label>
+                @if($product->image)
+                    <div class="image-preview-box">
+                        <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}">
+                        <span class="form-hint">Gambar saat ini. Pilih file baru untuk mengganti.</span>
                     </div>
+                @endif
+                <input type="file" name="image" id="image" class="form-control" accept="image/*">
+            </div>
 
-                    <!-- Category -->
-                    <div class="form-group">
-                        <label for="category_id" class="form-label">Kategori</label>
-                        <select name="category_id" id="category_id" class="form-control" required>
-                            @foreach($categories as $cat)
-                                <option value="{{ $cat->id }}" {{ old('category_id', $product->category_id) == $cat->id ? 'selected' : '' }}>
-                                    {{ $cat->name }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
+            <div class="form-group form-span-2">
+                <label for="description" class="form-label">Spesifikasi &amp; deskripsi</label>
+                <textarea name="description" id="description" class="form-control" required>{{ old('description', $product->description) }}</textarea>
+            </div>
+        </div>
 
-                    <!-- Type -->
-                    <div class="form-group">
-                        <label for="type" class="form-label">Tipe Item</label>
-                        <select name="type" id="type" class="form-control" required>
-                            <option value="barang" {{ old('type', $product->type) == 'barang' ? 'selected' : '' }}>Barang Fisik</option>
-                            <option value="jasa" {{ old('type', $product->type) == 'jasa' ? 'selected' : '' }}>Jasa / Layanan</option>
-                            <option value="paket" {{ old('type', $product->type) == 'paket' ? 'selected' : '' }}>Paket (Barang + Pasang)</option>
-                        </select>
-                    </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Simpan perubahan</button>
+            <a href="{{ route('admin.products') }}" class="btn btn-outline">Batal</a>
+        </div>
+    </form>
+</section>
+@endsection
 
-                    <!-- Price -->
-                    <div class="form-group">
-                        <label for="price" class="form-label">Harga Satuan (Rupiah)</label>
-                        <input type="number" name="price" id="price" class="form-control" value="{{ old('price', (int)$product->price) }}" required min="0">
-                    </div>
-
-                    <!-- Stock -->
-                    <div class="form-group" id="stock-group">
-                        <label for="stock" class="form-label">Stok</label>
-                        <input type="number" name="stock" id="stock" class="form-control" value="{{ old('stock', $product->stock ?? 0) }}" min="0">
-                    </div>
-
-                    <!-- Existing Image Preview & Image Upload -->
-                    <div class="form-group" style="grid-column: span 2;">
-                        <label for="image" class="form-label">Gambar Produk</label>
-                        @if($product->image)
-                            <div style="margin-bottom: 12px;">
-                                <p style="font-size: 0.8rem; color: var(--gray-400); margin-bottom: 4px;">Gambar Saat Ini:</p>
-                                <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" style="width: 100px; height: 100px; object-fit: cover; border-radius: 6px; border: 1px solid var(--gray-200);">
-                            </div>
-                        @endif
-                        <input type="file" name="image" id="image" class="form-control" accept="image/*">
-                        <small style="color: var(--gray-400);">*Pilih file baru jika ingin mengganti gambar produk.</small>
-                    </div>
-
-                    <!-- Description -->
-                    <div class="form-group" style="grid-column: span 2;">
-                        <label for="description" class="form-label">Deskripsi Lengkap</label>
-                        <textarea name="description" id="description" class="form-control" required>{{ old('description', $product->description) }}</textarea>
-                    </div>
-                </div>
-
-                <button type="submit" class="btn btn-primary" style="padding: 12px 24px; font-size: 1rem; margin-top: 16px;">
-                    Perbarui Produk
-                </button>
-            </form>
-</div>
-
+@section('extra-scripts')
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         const typeSelect = document.getElementById('type');
@@ -118,7 +117,7 @@
         }
 
         typeSelect.addEventListener('change', toggleStockInput);
-        toggleStockInput(); // Run on load
+        toggleStockInput();
     });
 </script>
 @endsection
