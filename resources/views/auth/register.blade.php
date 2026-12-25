@@ -49,7 +49,7 @@
                 @enderror
             </div>
 
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 32px;">
+            <div class="auth-password-grid">
                 <div>
                     <label for="password" class="form-label">Kata Sandi</label>
                     <input type="password" class="form-control" id="password" name="password" required style="height:48px;" placeholder="••••••••">

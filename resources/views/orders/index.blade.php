@@ -4,13 +4,13 @@
 
 @section('content')
 <div class="container" style="padding: 40px 0;">
-    <div style="margin-bottom: 40px;" class="reveal">
+    <div style="margin-bottom: 40px;">
         <h1 class="section-title">Riwayat Pengajuan</h1>
         <p class="section-subtitle">Pantau status proposal dan pengiriman perangkat Enterprise Anda</p>
     </div>
 
     @if($orders->isEmpty())
-        <div class="card reveal" style="text-align: center; padding: 64px 40px; background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+        <div class="card" style="text-align: center; padding: 64px 40px; background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
             <div style="display:inline-flex; align-items:center; justify-content:center; width:80px; height:80px; background-color:var(--bg-main); border-radius:50%; margin-bottom:24px; color:var(--text-muted);">
                 <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V8l-6-6z"></path><path d="M14 3v5h5M16 13H8M16 17H8M10 9H8"></path></svg>
             </div>
@@ -21,7 +21,7 @@
             </a>
         </div>
     @else
-        <div class="table-container reveal">
+        <div class="table-container">
             <table class="table">
                 <thead>
                     <tr>

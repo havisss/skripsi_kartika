@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="container" style="padding: 40px 0;">
-    <div style="margin-bottom: 40px;" class="reveal">
+    <div style="margin-bottom: 40px;">
         <h1 class="section-title">Konfirmasi Pengajuan</h1>
         <p class="section-subtitle">Lengkapi detail instansi/perusahaan untuk finalisasi pengadaan IT</p>
     </div>
@@ -12,9 +12,9 @@
     <form action="{{ route('checkout.store') }}" method="POST">
         @csrf
         
-        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 32px;">
+        <div class="cart-layout">
             <!-- Left: Shipping Details Form -->
-            <div class="reveal-left">
+            <div>
                 <div class="card" style="padding: 32px; background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
                     <h3 style="font-family: var(--font-heading); font-size: 1.25rem; margin-bottom: 24px; color: var(--primary); padding-bottom: 16px; border-bottom: 1px solid var(--border);">
                         Informasi Pemohon / Instansi
@@ -43,8 +43,8 @@
             </div>
 
             <!-- Right: Order Summary -->
-            <div class="reveal-right">
-                <div class="card" style="padding: 32px; background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); position: sticky; top: 100px;">
+            <div>
+                <div class="card cart-summary-card" style="padding: 32px; background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md);">
                     <h3 style="font-family: var(--font-heading); font-size: 1.25rem; margin-bottom: 24px; color: var(--primary);">
                         Tinjauan Solusi
                     </h3>

@@ -4,13 +4,13 @@
 
 @section('content')
 <div class="container" style="padding: 40px 0;">
-    <div style="margin-bottom: 40px;" class="reveal">
+    <div style="margin-bottom: 40px;">
         <h1 class="section-title">Keranjang Pengadaan</h1>
         <p class="section-subtitle" style="margin-bottom: 0;">Tinjau perangkat & layanan IT sebelum mengajukan permohonan</p>
     </div>
 
     @if(empty($cart))
-        <div class="card reveal" style="text-align: center; padding: 80px 40px; background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+        <div class="card" style="text-align: center; padding: 80px 40px; background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
             <div style="display:inline-flex; align-items:center; justify-content:center; width:80px; height:80px; background-color:var(--bg-main); border-radius:50%; margin-bottom:24px; color:var(--text-muted);">
                 <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
             </div>
@@ -21,9 +21,9 @@
             </a>
         </div>
     @else
-        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 32px;">
+        <div class="cart-layout">
             <!-- Left: Cart Items Table -->
-            <div class="reveal-left">
+            <div>
                 <div class="table-container">
                     <table class="table">
                         <thead>
@@ -102,8 +102,8 @@
             </div>
 
             <!-- Right: Summary Card -->
-            <div class="reveal-right">
-                <div class="card" style="padding: 32px; background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); position: sticky; top: 100px;">
+            <div>
+                <div class="card cart-summary-card" style="padding: 32px; background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md);">
                     <h3 style="font-family: var(--font-heading); font-size: 1.25rem; margin-bottom: 24px; color: var(--primary);">
                         Estimasi Biaya
                     </h3>

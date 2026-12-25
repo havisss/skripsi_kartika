@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="container" style="padding: 40px 0;">
-    <div style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;" class="reveal">
+    <div style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
         @if(auth()->user()->isAdmin())
             <a href="{{ route('admin.orders') }}" class="btn btn-ghost" style="padding-left: 0;">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px;"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
@@ -27,7 +27,7 @@
         </span>
     </div>
 
-    <div class="card reveal" style="padding: 40px; background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); margin-bottom: 32px;">
+    <div class="card" style="padding: 40px; background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); margin-bottom: 32px;">
         <!-- Order Header -->
         <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 32px; flex-wrap: wrap; gap: 16px;">
             <div>
@@ -54,7 +54,7 @@
         </div>
 
         <!-- Customer & Shipping Info -->
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 40px;">
+        <div class="order-info-grid">
             <div>
                 <h4 style="font-weight: 700; margin-bottom: 16px; color: var(--primary); font-size: 1.1rem; border-left: 4px solid var(--secondary); padding-left: 12px;">Informasi Instansi</h4>
                 <div style="padding-left: 16px;">
@@ -147,7 +147,7 @@
     <!-- Manual Bank Transfer Payment Method -->
     @if($order->status == 'pending')
         @if(auth()->user()->isCustomer())
-            <div class="card reveal" style="padding: 32px; background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); margin-top: 32px;">
+            <div class="card" style="padding: 32px; background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); margin-top: 32px;">
                 <h3 style="font-family: var(--font-heading); font-size: 1.35rem; margin-bottom: 20px; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 8px;">
                     <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--secondary);"><rect x="2" y="5" width="20" height="14" rx="2" ry="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
                     Instruksi Pembayaran (Transfer Bank Manual)
@@ -209,7 +209,7 @@
                     <form action="{{ route('orders.upload_proof', $order->id) }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         <div style="display: flex; flex-direction: column; gap: 12px; max-width: 480px;">
-                            <input type="file" name="payment_proof" accept="image/*" class="input" style="padding: 10px; border: 1px dashed var(--border); border-radius: var(--radius-sm); font-size: 0.9rem;" required>
+                            <input type="file" name="payment_proof" accept="image/*" class="form-control" style="padding: 10px; border: 1px dashed var(--border); border-radius: var(--radius-sm); font-size: 0.9rem;" required>
                             
                             <button type="submit" class="btn btn-primary" style="align-self: flex-start; padding: 12px 24px; font-weight: 700;">
                                 {{ $order->payment_proof ? 'Perbarui Bukti Transfer' : 'Kirim Bukti Pembayaran' }}
@@ -234,7 +234,7 @@
 
         <!-- Admin / Pimpinan Direct Approval Section -->
         @if(auth()->user()->isAdmin() || auth()->user()->isPimpinan())
-            <div class="card reveal" style="padding: 32px; background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); margin-top: 32px;">
+            <div class="card" style="padding: 32px; background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); margin-top: 32px;">
                 <h3 style="font-family: var(--font-heading); font-size: 1.35rem; margin-bottom: 20px; font-weight: 700; color: var(--primary);">
                     Verifikasi Pembayaran & Review Pengajuan
                 </h3>
@@ -245,7 +245,7 @@
                             <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 10px; text-transform: uppercase;">Bukti Transfer yang Dikirim User:</span>
                             <a href="{{ asset('storage/' . $order->payment_proof) }}" target="_blank" style="display: block; text-align: center; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px; background: var(--bg-surface-alt);">
                                 <img src="{{ asset('storage/' . $order->payment_proof) }}" alt="Bukti Transfer" style="max-width: 100%; max-height: 400px; border-radius: var(--radius-sm); margin: 0 auto; display: block; object-fit: contain;">
-                                <span style="font-size: 0.8rem; color: var(--primary-blue); font-weight: 700; margin-top: 8px; display: block;">Klik untuk Memperbesar Gambar <i class="fa-solid fa-up-right-from-square"></i></span>
+                                <span style="font-size: 0.8rem; color: var(--accent); font-weight: 700; margin-top: 8px; display: block;">Klik untuk Memperbesar Gambar <i class="fa-solid fa-up-right-from-square"></i></span>
                             </a>
                         </div>
                         
@@ -275,7 +275,7 @@
                                 </div>
                             @else
                                 <div style="padding: 16px; background-color: var(--bg-surface-alt); border-radius: var(--radius-md); border: 1px solid var(--border); font-size: 0.88rem; color: var(--text-secondary);">
-                                    <i class="fa-solid fa-info-circle" style="color: var(--primary-blue); margin-right: 4px;"></i> 
+                                    <i class="fa-solid fa-info-circle" style="color: var(--accent); margin-right: 4px;"></i> 
                                     Sebagai <strong>Pimpinan</strong>, Anda hanya dapat memantau dokumen bukti pembayaran. Persetujuan dan pembaruan status pengajuan dilakukan oleh <strong>Admin</strong>.
                                 </div>
                             @endif
@@ -287,7 +287,7 @@
                         <p style="margin: 0; font-size: 0.95rem;">Pelanggan belum mengunggah bukti pembayaran untuk pengajuan ini.</p>
                         @if(auth()->user()->isAdmin())
                             <p style="font-size: 0.85rem; margin-top: 8px; color: var(--text-secondary);">
-                                Anda dapat memperbarui status pesanan secara manual melalui halaman <a href="{{ route('admin.orders') }}" style="color: var(--primary-blue); font-weight: 700;">Kelola Pesanan</a>.
+                                Anda dapat memperbarui status pesanan secara manual melalui halaman <a href="{{ route('admin.orders') }}" style="color: var(--accent); font-weight: 700;">Kelola Pesanan</a>.
                             </p>
                         @endif
                     </div>
